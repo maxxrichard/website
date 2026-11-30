@@ -1,36 +1,32 @@
-import { getProfile, getProjects } from "@/lib/queries";
+import { getProfile, getProjects, getPublications } from "@/lib/queries";
 import { renderMarkdown } from "@/lib/markdown";
-import ResearchNav from "@/components/ResearchNav";
-import Picture from "@/components/Picture";
-import { Button, Arrow } from "@/components/ui/button";
+import { yearRange } from "@/lib/text";
+import PageBand from "@/components/PageBand";
+import ProjectsGrid from "@/components/ProjectsGrid";
 
 export const metadata = { title: "Research", description: "Research projects of Maxx Richard Rahman: anomaly detection, LLMs, anti-doping and healthcare analytics.", alternates: { canonical: "/research" } };
 
 export default async function ResearchPage() {
-  const [profile, projects] = await Promise.all([getProfile(), getProjects()]);
+  const [profile, projects, pubs] = await Promise.all([getProfile(), getProjects(), getPublications()]);
+  const areas = new Set(projects.map((p) => p.category).filter(Boolean));
+  const stats = [
+    { label: projects.length === 1 ? "Project" : "Projects", value: projects.length },
+    { label: "Ongoing", value: projects.filter((p) => p.status === "Ongoing").length },
+    { label: areas.size === 1 ? "Research area" : "Research areas", value: areas.size },
+  ].filter((s) => s.value > 0);
   return (
-    <section className="section section--first">
-      <div className="wrap grid12">
-        <aside className="research-aside">
-          <h1 className="t-h1">Research projects</h1>
-          {profile?.researchIntro && <div className="prose mt-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.researchIntro) }} />}
-          <ResearchNav items={projects.map((p) => ({ slug: p.slug, title: p.title }))} />
-        </aside>
-        <div className="research-main">
-          {projects.map((p) => (
-            <article className="project" key={p.id} id={p.slug}>
-              <h2 className="t-h2">{p.title}</h2>
-              {p.summary && <p className="t-lead measure mt-5">{p.summary}</p>}
-              {p.contentMarkdown && <div className="prose mt-5" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.contentMarkdown, { headingOffset: 2 }) }} />}
-              {p.url && <div className="mt-6"><Button asChild variant="secondary" className="h-auto min-h-11 whitespace-normal py-2.5 text-left leading-[1.3]"><a href={p.url} target="_blank" rel="noreferrer">More info <Arrow /></a></Button></div>}
-              {p.image && (
-                <Picture className="frame mt-8 aspect-[2/1]" src={p.image} alt="" width={760} height={380} />
-              )}
-            </article>
-          ))}
-          {projects.length === 0 && <p className="t-muted">No projects have been published yet.</p>}
+    <>
+      <PageBand title="Research projects" stats={stats}>
+        {profile?.researchIntro && <div className="prose prose--lead mt-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.researchIntro) }} />}
+      </PageBand>
+      <section className="section">
+        <div className="wrap">
+          <ProjectsGrid projects={projects.map((p) => ({
+            slug: p.slug, title: p.title, category: p.category, status: p.status, period: yearRange(p.startYear, p.endYear), partners: p.partners,
+            summary: p.summary, image: p.image, publications: pubs.filter((x) => x.projectSlug === p.slug).length,
+          }))} />
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

@@ -9,7 +9,7 @@ export default function SocialIcons({ socials, className = "" }: { socials: Soci
         const Icon = socialIcons[s.platform.toLowerCase()] ?? socialIcons.link;
         return (
           <li key={s.id}>
-            <a href={s.url} target="_blank" rel="noreferrer" title={s.label} aria-label={s.label} className="pressable"><Icon aria-hidden="true" /></a>
+            <a href={s.url} target="_blank" rel="noreferrer" title={s.label} aria-label={s.label}><Icon aria-hidden="true" /></a>
           </li>
         );
       })}

@@ -46,5 +46,22 @@ export const migrations: Migration[] = [
       "ALTER TABLE `teaching` ADD `image` text;",
       "ALTER TABLE `teaching` ADD `terms` text;"
     ]
+  },
+  {
+    "name": "0002_reviewing_and_project_links",
+    "statements": [
+      "CREATE TABLE `reviewing` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\n\t`year` integer NOT NULL,\n\t`venue` text NOT NULL,\n\t`role` text DEFAULT 'Reviewer' NOT NULL,\n\t`url` text,\n\t`sort_order` integer DEFAULT 0 NOT NULL\n);",
+      "ALTER TABLE `publications` ADD `project_slug` text;",
+      "INSERT INTO `reviewing` (`year`, `venue`, `role`, `sort_order`) VALUES\n\t(2026, 'ICML', 'Reviewer', 1),\n\t(2026, 'NeurIPS', 'Reviewer', 2),\n\t(2026, 'ICLR', 'Reviewer', 3),\n\t(2026, 'AAAI', 'Reviewer', 4),\n\t(2026, 'IJCAI', 'Reviewer', 5),\n\t(2025, 'ICML', 'Reviewer', 1),\n\t(2025, 'NeurIPS', 'Reviewer', 2),\n\t(2025, 'AAAI', 'Reviewer', 3),\n\t(2025, 'IJCAI', 'Reviewer', 4),\n\t(2025, 'Data & Knowledge Engineering Journal', 'Reviewer', 5),\n\t(2024, 'AAAI', 'Reviewer', 1),\n\t(2024, 'IJCAI', 'Reviewer', 2),\n\t(2024, 'Data & Knowledge Engineering Journal', 'Reviewer', 3),\n\t(2023, 'IEEE ICDH', 'Reviewer', 1);",
+      "UPDATE `publications` SET `project_slug` = '3s-project' WHERE `project_slug` IS NULL AND `title` LIKE 'Detection of Sample Swapping in Anti-doping Investigations%';",
+      "UPDATE `publications` SET `project_slug` = '3s-project' WHERE `project_slug` IS NULL AND `title` LIKE 'SACNN: Self Attention-based Convolutional Neural Network%';",
+      "UPDATE `publications` SET `project_slug` = '3s-project' WHERE `project_slug` IS NULL AND `title` LIKE 'Data Analytics for Uncovering Fraudulent Behaviour in Elite Sports%';",
+      "UPDATE `publications` SET `project_slug` = '3s-project' WHERE `project_slug` IS NULL AND `title` LIKE 'Analysing the Unseen: Leveraging Data Analytics%';",
+      "UPDATE `publications` SET `project_slug` = '3s-project' WHERE `project_slug` IS NULL AND `title` LIKE 'Modelling Metabolism Pathways using Graph Representation Learning%';",
+      "UPDATE `publications` SET `project_slug` = 'epopredict' WHERE `project_slug` IS NULL AND `title` LIKE 'Detection of Erythropoietin in Blood%';",
+      "UPDATE `publications` SET `project_slug` = 'marvin' WHERE `project_slug` IS NULL AND `title` LIKE 'Incorporating Metabolic Information into LLMs%';",
+      "UPDATE `publications` SET `project_slug` = 'marvin' WHERE `project_slug` IS NULL AND `title` LIKE 'Generative AI in Anti-Doping Analysis in Sports%';",
+      "UPDATE `publications` SET `project_slug` = 'health-ai' WHERE `project_slug` IS NULL AND `title` LIKE 'SNOOP Method: Faithfulness of Text Summarizations%';"
+    ]
   }
 ];

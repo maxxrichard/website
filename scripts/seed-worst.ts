@@ -22,7 +22,7 @@ if (!/(worst|empty)\.db$/.test(databaseUrl)) {
 const LONG_URL = "https://example.com/workspaces/acme/projects/q3-launch/docs/9f8e7d6c5b4a?tab=comments&filter=unresolved";
 const LONG_EMAIL = "bartholomew.fitzgerald@northwind-industries-holdings.example.com";
 const PARA = "Longitudinal clinical profiles are irregularly sampled, heavily confounded by training load, altitude exposure and hydration status, and almost never labelled, which is why a detector that looks excellent on a benchmark can be useless at a laboratory bench. ";
-const lists = [schema.socialLinks, schema.education, schema.experience, schema.researchAreas, schema.projects,
+const lists = [schema.socialLinks, schema.education, schema.experience, schema.researchAreas, schema.reviewing, schema.projects,
   schema.publications, schema.news, schema.blogPosts, schema.press, schema.teaching];
 
 async function empty() {
@@ -85,8 +85,18 @@ async function worst() {
     { role: "Research Assistant", organization: "Institute", startDate: null, endDate: "2018", sortOrder: 2 },
   ]);
 
+  // twelve venues over nine years, one with a very long name and one reviewed only once
+  const venues = ["ICML", "NeurIPS", "ICLR", "AAAI", "IJCAI", "Data & Knowledge Engineering Journal", "IEEE International Conference on Digital Health (ICDH), Special Track on Anti-Doping Analytics", "KDD", "ACL", "Nature Scientific Reports", "X", "Wirtschaftsinformatik"];
+  await db.insert(schema.reviewing).values(venues.flatMap((venue, v) => Array.from({ length: 9 }, (_, y) => ({ venue, year: 2026 - y, role: v === 2 ? "Senior area chair and emergency reviewer" : "Reviewer", sortOrder: v }))
+    .filter((_, y) => (v + y) % 3 !== 0 || v === 0)).concat([{ venue: "A venue reviewed once", year: 2011, role: "Reviewer", sortOrder: 99 }]));
+  await db.insert(schema.researchAreas).values([
+    { title: "Benachrichtigungseinstellungen and Datenschutzfolgenabschätzung", description: PARA.repeat(2), icon: "analytics", sortOrder: 1 },
+    { title: "X", description: "Short.", icon: "not-an-icon", sortOrder: 2 },
+    { title: "Large Language Models", description: PARA, icon: "chat", sortOrder: 3 },
+  ]);
+
   await db.insert(schema.projects).values([
-    { slug: "sportdatenschutzfolgenabschaetzung", title: "Sportmedizinischedatenschutzfolgenabschätzungsverordnungskonformitätsprüfung für Anti-Doping-Laboratorien", summary: PARA.repeat(3), contentMarkdown: `${PARA.repeat(4)}\n\n${LONG_URL}`, image: "/images/site/portrait.jpg", url: LONG_URL, sortOrder: 0 },
+    { slug: "sportdatenschutzfolgenabschaetzung", partners: "World Anti-Doping Agency (WADA), Bundesministerium für Bildung und Forschung (BMBF), Deutsche Sporthochschule Köln, Institut für Biochemie", startYear: "2019", endYear: null, codeUrl: LONG_URL, title: "Sportmedizinischedatenschutzfolgenabschätzungsverordnungskonformitätsprüfung für Anti-Doping-Laboratorien", summary: PARA.repeat(3), contentMarkdown: `${PARA.repeat(4)}\n\n${LONG_URL}`, image: "/images/site/portrait.jpg", url: LONG_URL, sortOrder: 0 },
     { slug: "x", title: "X", summary: "", contentMarkdown: "", image: null, url: null, sortOrder: 1 }, // one letter, nothing else
     { slug: "deleted-image", title: "A project whose image was deleted", summary: "Short.", image: "/images/site/gone.jpg", sortOrder: 2 },
     ...Array.from({ length: 11 }, (_, i) => ({ slug: `project-${i}`, title: `Structural-temporal analysis of longitudinal athlete biological passport profiles, part ${i + 1}`, summary: PARA, image: i % 2 ? "/images/site/pub-llmrs.jpg" : null, sortOrder: 3 + i })),
@@ -95,7 +105,7 @@ async function worst() {
   const authorsLong = Array.from({ length: 28 }, (_, i) => i === 3 ? "**Wiśniewska-Kowalczyk, A.**" : ["Montgomery III, C.A.", "Ólafsson, Ó.D.", "Đặng, T.N.H.", "王秀英", "نور الهدى عبد الرحمن", "O'Brien-Ó Súilleabháin, S.", "de la Cruz y Fernández, M.J."][i % 7]).join(", ");
   const types = ["Conference", "Journal", "Workshop", "Preprint", "Book Chapter", "Thesis", "Technical Report and White Paper", "Patent", "Dataset"];
   await db.insert(schema.publications).values([
-    { year: 2026, title: `${"Structural-Temporal Tokenization for Adapting Large Language Models to Irregularly Sampled Longitudinal Clinical Profiles ".repeat(2)}: A Benchmark, a Method and a Negative Result`, authors: authorsLong, venue: "In Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), Proceedings of Machine Learning Research, Volume 267, Seoul, Republic of Korea", venueTag: "ICML 2026 · Oral (top 1.2% of 12,107 submissions)", type: types[0], award: "Outstanding Paper Award, Best Student Paper Runner-Up and Reproducibility Distinction", status: "Under Review", paperUrl: LONG_URL, pdfUrl: LONG_URL, codeUrl: LONG_URL, posterUrl: LONG_URL, slidesUrl: LONG_URL, videoUrl: LONG_URL, doi: "10.48550/arXiv.2606.012345678901234567890", abstract: PARA.repeat(10), image: "/images/site/portrait.jpg", highlight: true, sortOrder: 0 },
+    { year: 2026, title: `${"Structural-Temporal Tokenization for Adapting Large Language Models to Irregularly Sampled Longitudinal Clinical Profiles ".repeat(2)}: A Benchmark, a Method and a Negative Result`, authors: authorsLong, venue: "In Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), Proceedings of Machine Learning Research, Volume 267, Seoul, Republic of Korea", venueTag: "ICML 2026 · Oral (top 1.2% of 12,107 submissions)", type: types[0], award: "Outstanding Paper Award, Best Student Paper Runner-Up and Reproducibility Distinction", status: "Under Review", projectSlug: "sportdatenschutzfolgenabschaetzung", bibtex: "@inproceedings{wisniewska2026stt,\n  title={Structural-Temporal Tokenization},\n  author={Wiśniewska-Kowalczyk, Aleksandra},\n  booktitle={ICML},\n  year={2026}\n}", paperUrl: LONG_URL, pdfUrl: LONG_URL, codeUrl: LONG_URL, posterUrl: LONG_URL, slidesUrl: LONG_URL, videoUrl: LONG_URL, doi: "10.48550/arXiv.2606.012345678901234567890", abstract: PARA.repeat(10), image: "/images/site/portrait.jpg", highlight: true, sortOrder: 0 },
     { year: 2026, title: "X", authors: "**Jo**", venue: "arXiv", type: types[3], highlight: true, sortOrder: 1 }, // shortest possible, nothing optional
     { year: 2026, title: "<script>alert(1)</script> &amp; **bold**: escaping in titles", authors: "<b>Not bold</b>, **Wiśniewska-Kowalczyk, A.**", venue: "Workshop on <em>Markup</em> & Entities", venueTag: "customer-feedback-from-enterprise-onboarding", type: types[2], image: "/images/site/gone.jpg", highlight: true, sortOrder: 2 },
     { year: 2026, title: "https://example.com/an-unbreakable-title/that-is-really-a-url/pasted-into-the-title-field/9f8e7d6c5b4a", authors: "王秀英, **Wiśniewska-Kowalczyk, A.**", venue: "IMG_20250914_183022_HDR_portrait_edited_edited.HEIC", type: types[6], sortOrder: 3 },

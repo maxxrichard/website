@@ -5,23 +5,26 @@ import { Slot } from "radix-ui"
 
 // One primary (the only filled button) and one secondary look, 44px tall, 8px corners.
 // Hover is gated to real pointers; a press always answers.
+// One filled primary and one outlined secondary, both pills. On hover a fill sweeps in from
+// the left (real pointers only); a press always answers.
+const sweep = "relative isolate overflow-hidden before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:rounded-[inherit] before:transition-transform before:duration-300 before:ease-[cubic-bezier(.23,1,.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:before:scale-x-100"
 const buttonVariants = cva(
-  "group/btn inline-flex max-w-full shrink-0 items-center justify-center gap-2 rounded-sm font-sans font-medium whitespace-nowrap select-none transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(.23,1,.32,1)] active:scale-[.97] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-55 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/btn inline-flex max-w-full shrink-0 items-center justify-center gap-2 rounded-full font-sans font-semibold whitespace-nowrap select-none transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(.23,1,.32,1)] active:scale-[.97] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-55 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--action-hover)]",
+        default: `bg-primary text-primary-foreground before:bg-[var(--action-hover)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--action-hover-ink)] ${sweep}`,
         destructive: "bg-destructive text-white",
-        outline: "border border-line-strong bg-transparent text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:border-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent",
-        secondary: "border border-line-strong bg-transparent text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:border-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent",
+        outline: `border border-line-strong bg-transparent text-foreground before:bg-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:border-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-background ${sweep}`,
+        secondary: `border border-line-strong bg-transparent text-foreground before:bg-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:border-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-background ${sweep}`,
         ghost: "text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent",
-        link: "h-auto px-0 text-primary underline decoration-primary/40 underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-primary",
+        link: "h-auto px-0 text-foreground underline decoration-gold decoration-2 underline-offset-4",
       },
       size: {
-        default: "h-11 px-6 text-base",
-        xs: "h-9 px-3 text-sm",
-        sm: "h-9 px-3.5 text-sm pointer-coarse:h-11 pointer-coarse:px-4",
-        lg: "h-12 px-7 text-base",
+        default: "h-12 px-7 text-base",
+        xs: "h-9 px-3.5 text-sm",
+        sm: "h-9 px-4 text-sm pointer-coarse:h-11 pointer-coarse:px-5",
+        lg: "h-14 px-8 text-[17px]",
         icon: "size-11",
         "icon-xs": "size-9",
         "icon-sm": "size-9 pointer-coarse:size-11",
@@ -66,7 +69,7 @@ function Arrow({ className }: { className?: string }) {
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={cn("size-4 transition-transform duration-200 ease-[cubic-bezier(.23,1,.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/btn:translate-x-[3px]", className)}
+      className={cn("size-4 transition-transform duration-200 ease-[cubic-bezier(.23,1,.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/btn:translate-x-1", className)}
     >
       <path d="M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5" />
     </svg>

@@ -26,8 +26,9 @@ The pages mirror the original Wix site one to one.
 | URL | Content | Managed in admin under |
 |---|---|---|
 | `/` | Hero (name, title, social icons, tagline, photo/video), About Me with portrait, Recent Publications (the three entries marked *Highlight*), News list, Contact footer | Profile, Social links, Publications, News |
-| `/about` | About Me text + talk photo, Education, Experience | Profile, Education, Experience |
-| `/research` | Research Projects: intro + project texts with "More info" links and images | Profile (intro), Projects |
+| `/about` | About Me text + talk photo, Experience, Education, Reviewing | Profile, Education, Experience, Reviewing |
+| `/research` | Research Projects: intro + one card per project | Profile (intro), Projects |
+| `/research/<slug>` | One page per project: details, links, image, related publications | Projects, Publications (project slug) |
 | `/publications` | Publications by year with venue tags, Abstract / Paper / Code / Poster / Video pills and figures | Publications |
 | `/teaching` | Teaching intro + course cards with images and term pills | Profile (intro), Teaching |
 | `/media` | Media Coverage: alternating video + text entries | Profile (intro), Media |
@@ -41,18 +42,26 @@ and **Social links**.
 
 ### Interactive features
 
-- Home: split hero with the talk video (`Profile → Hero video`, poster image as fallback; it has a pause button and stays paused under reduced motion or data saving), the latest news item on the picture, and selected publications that each link to their paper.
-- Publications: filter by type and year, live search, expandable abstracts, one-click **Copy citation**, and a `#pub-<id>` anchor on every entry.
-- Research: sticky project index with scroll-spy.
+- Home: full-screen dark hero with the talk video (`Profile → Hero video`, poster image as fallback; it has a pause button and stays paused under reduced motion or data saving), counters that count up, the venues published at and reviewed for, research focus, a project index whose picture follows the row under the pointer, selected publications that link to their paper, and the latest news.
+- Research: an overview of project cards, filterable by research area. Every project has its own page at `/research/<slug>` with status, period, partners, links, its text and the publications linked to it.
+- Publications: filter by type and year, live search, expandable abstracts, one-click **Copy citation** and **Copy BibTeX**, and a `#pub-<id>` anchor on every entry.
+- About: experience and education as timelines, and the reviewing record as a venue-by-year table (pick a year to highlight it).
 - Contact: labelled form that keeps what was typed when a send fails.
-- Everywhere: full-screen menu on phones, visible keyboard focus and a skip link. Motion is limited to the hero entrance and pictures unveiling once; it respects `prefers-reduced-motion`, and all content is visible without JavaScript.
+- Everywhere: blocks rise in as they are scrolled to, a gold reading-progress bar, hover and press feedback, a back-to-top button, a full-screen menu on phones, visible keyboard focus and a skip link. Motion respects `prefers-reduced-motion`, and all content is visible without JavaScript.
 
 ### Design system
 
 The public site uses Tailwind CSS v4 with [shadcn/ui](https://ui.shadcn.com) components in `src/components/ui/`, restyled to the
-site's direction. All tokens (palette, type scale, spacing, radius, easing) live at the top of `src/app/site.css`: a cool
-blue-grey ground, one deep teal accent, Newsreader for display type and Hanken Grotesk for text. The admin panel keeps its own
-stylesheet (`src/app/admin/admin.css`) and is not affected.
+site's direction. All tokens (palette, type scale, spacing, radius, easing) live at the top of `src/app/site.css`: the site's
+black, white and gold, with Bricolage Grotesque for display type and Schibsted Grotesk for text. Sections switch ground with a
+`dark` class; the tokens follow. The admin panel keeps its own stylesheet (`src/app/admin/admin.css`) and is not affected.
+
+### Linking publications to projects, and the reviewing record
+
+- **Publications → "Research project (slug)"**: enter a project's slug (for example `epopredict`) and the publication is listed on
+  that project's page. The first links were set from the titles; check them under Publications in the admin.
+- **Reviewing** (admin, under the About group): one entry per venue and year. Use the same venue spelling every year so the years
+  line up in one row.
 
 To check a change against awkward content, two development-only content sets are included:
 
@@ -111,7 +120,7 @@ the originals under the same names to upgrade their quality.
 ## 5. Database
 
 Schema: `src/db/schema.ts`. Tables: `profile`, `social_links`, `education`, `experience`, `research_areas`,
-`projects`, `publications`, `news`, `blog_posts`, `press`, `teaching`, `messages`.
+`projects`, `publications`, `news`, `blog_posts`, `press`, `teaching`, `reviewing`, `messages`.
 
 ```bash
 npm run db:generate   # create a new migration after editing the schema

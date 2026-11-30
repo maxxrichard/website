@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     publications: counts.publications, projects: counts.projects, news: counts.news, blog: counts.blog, press: counts.press, teaching: counts.teaching,
   };
   const content = resourceList.filter((r) => ["publications", "projects", "news", "blog", "press", "teaching"].includes(r.key));
-  const about = resourceList.filter((r) => ["education", "experience", "research-areas", "social-links"].includes(r.key));
+  const about = resourceList.filter((r) => ["education", "experience", "reviewing", "research-areas", "social-links"].includes(r.key));
   return (
     <div className="adm-shell">
       <aside className="adm-side">

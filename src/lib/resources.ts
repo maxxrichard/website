@@ -57,6 +57,7 @@ export const resources: Record<string, ResourceDef> = {
       { name: "award", label: "Award", type: "text", placeholder: "Best Paper Award" },
       { name: "abstract", label: "Abstract", type: "textarea" },
       { name: "bibtex", label: "BibTeX", type: "textarea" },
+      { name: "projectSlug", label: "Research project (slug)", type: "text", width: "half", placeholder: "epopredict", help: "Lists this publication on that project's page. Use the project's slug; leave empty for none." },
       { name: "highlight", label: "Highlight (selected publication)", type: "checkbox", width: "half" },
       { name: "published", label: "Visible on site", type: "checkbox", default: true, width: "half", list: true },
       { name: "sortOrder", label: "Sort order within year", type: "number", default: 0, width: "half" },
@@ -173,6 +174,17 @@ export const resources: Record<string, ResourceDef> = {
       { name: "startDate", label: "Start", type: "text", width: "half", placeholder: "2021", list: true },
       { name: "endDate", label: "End (empty = Present)", type: "text", width: "half" },
       { name: "description", label: "Description", type: "textarea" },
+    ],
+  },
+  reviewing: {
+    key: "reviewing", label: "Reviewing", singular: "Reviewing entry", table: "reviewing", titleField: "venue", orderBy: "year", orderDir: "desc",
+    description: "Peer review and academic service, one entry per venue and year. Shown on the About page.",
+    fields: [
+      { name: "venue", label: "Venue", type: "text", required: true, list: true, placeholder: "ICML", help: "Use the same spelling every year so the years line up in one row." },
+      { name: "year", label: "Year", type: "number", required: true, list: true, width: "half", default: new Date().getFullYear() },
+      { name: "role", label: "Role", type: "text", required: true, list: true, width: "half", default: "Reviewer", placeholder: "Reviewer, Area chair, Programme committee" },
+      { name: "url", label: "Link (optional)", type: "url", width: "half" },
+      { name: "sortOrder", label: "Sort order", type: "number", default: 0, width: "half" },
     ],
   },
   "research-areas": {
