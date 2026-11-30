@@ -41,10 +41,27 @@ and **Social links**.
 
 ### Interactive features
 
-- Home: full-screen background video (`Profile → Hero video`, poster image as fallback), animated counters, scroll-reveal sections.
-- Publications: filter by type and year, live search, expandable abstracts, one-click **Cite** (copies the reference), figure hover zoom.
-- Research: sticky project index with scroll-spy, numbered projects, image hover zoom.
-- Everywhere: animated header underline, off-canvas mobile menu, back-to-top button, button and card hover effects. Animations respect `prefers-reduced-motion`.
+- Home: split hero with the talk video (`Profile → Hero video`, poster image as fallback; it has a pause button and stays paused under reduced motion or data saving), the latest news item on the picture, and selected publications that each link to their paper.
+- Publications: filter by type and year, live search, expandable abstracts, one-click **Copy citation**, and a `#pub-<id>` anchor on every entry.
+- Research: sticky project index with scroll-spy.
+- Contact: labelled form that keeps what was typed when a send fails.
+- Everywhere: full-screen menu on phones, visible keyboard focus and a skip link. Motion is limited to the hero entrance and pictures unveiling once; it respects `prefers-reduced-motion`, and all content is visible without JavaScript.
+
+### Design system
+
+The public site uses Tailwind CSS v4 with [shadcn/ui](https://ui.shadcn.com) components in `src/components/ui/`, restyled to the
+site's direction. All tokens (palette, type scale, spacing, radius, easing) live at the top of `src/app/site.css`: a cool
+blue-grey ground, one deep teal accent, Newsreader for display type and Hanken Grotesk for text. The admin panel keeps its own
+stylesheet (`src/app/admin/admin.css`) and is not affected.
+
+To check a change against awkward content, two development-only content sets are included:
+
+```bash
+npm run dev:worst   # http://localhost:3001 — long names, unbreakable addresses, missing files, 60 publications
+npm run dev:empty   # http://localhost:3002 — every list empty, optional fields missing
+```
+
+They write to `data/worst.db` and `data/empty.db` and never touch `data/site.db`.
 
 ### Where to put files
 

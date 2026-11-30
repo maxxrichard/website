@@ -1,43 +1,43 @@
 import Link from "next/link";
 import { getProfile, getBlogPosts } from "@/lib/queries";
 import { renderMarkdown, formatDateDots } from "@/lib/markdown";
+import { Button, Arrow } from "@/components/ui/button";
+import Picture from "@/components/Picture";
 
 export const metadata = { title: "Blogs", description: "Blog posts by Maxx Richard Rahman.", alternates: { canonical: "/blogs" } };
 
 export default async function BlogsPage() {
   const [profile, posts] = await Promise.all([getProfile(), getBlogPosts()]);
   return (
-    <section className="list-wrap">
-      <div data-reveal>
-        <p className="eyebrow">Writing</p>
-        <h1 className="h-xl" style={{ marginTop: 10 }}>Blog Posts</h1>
-        {profile?.blogIntro && <div className="intro serif" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.blogIntro) }} />}
+    <section className="section section--first">
+      <div className="wrap">
+        <h1 className="t-h1">Blog posts</h1>
+        {profile?.blogIntro && <div className="prose prose--lead mt-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.blogIntro) }} />}
+        <div className="rows" style={{ marginTop: "var(--head-gap)" }}>
+          {posts.map((p) => {
+            const href = p.externalUrl ?? `/blogs/${p.slug}`;
+            const external = Boolean(p.externalUrl);
+            const linkProps = external ? { href, target: "_blank", rel: "noreferrer" } : { href };
+            const A = external ? "a" : Link;
+            return (
+              <article className="row grid12 media-row media-row--narrow" key={p.id}>
+                <div className="media-visual">
+                  {p.coverImage && <Picture className="frame" imgClassName="!h-auto" src={p.coverImage} alt="" width={520} height={325} />}
+                </div>
+                <div className="media-text">
+                  <p className="t-small t-muted">{p.source ?? "Blog"} · <time dateTime={p.publishedAt} className="nums">{formatDateDots(p.publishedAt)}</time>{p.readingMinutes ? ` · ${p.readingMinutes} min read` : ""}</p>
+                  <h2 className="t-h2 mt-2"><A {...linkProps} className="link-quiet">{p.title}</A></h2>
+                  {p.excerpt && <p className="measure mt-4">{p.excerpt}</p>}
+                  <div className="mt-6">
+                    <Button asChild variant="secondary" className="h-auto min-h-11 whitespace-normal py-2.5 text-left leading-[1.3]"><A {...linkProps}>{external ? `Read on ${p.source ?? "the original site"}` : "Read the post"} <Arrow /></A></Button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        {posts.length === 0 && <p className="t-muted mt-8">No posts yet.</p>}
       </div>
-      <div className="media-list">
-        {posts.map((p) => {
-          const href = p.externalUrl ?? `/blogs/${p.slug}`;
-          const external = Boolean(p.externalUrl);
-          return (
-            <article className="media-item" key={p.id} data-reveal>
-              <div className="media-img">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {p.coverImage && <img src={p.coverImage} alt={p.title} loading="lazy" />}
-              </div>
-              <div>
-                <div className="media-meta">{p.source ?? "Blog"} · {formatDateDots(p.publishedAt)}{p.readingMinutes ? ` · ${p.readingMinutes} min read` : ""}</div>
-                <h2 className="media-title">
-                  {external ? <a href={href} target="_blank" rel="noreferrer">{p.title}</a> : <Link href={href}>{p.title}</Link>}
-                </h2>
-                <p className="media-text">{p.excerpt}</p>
-                {external ? <a className="btn" href={href} target="_blank" rel="noreferrer" style={{ marginTop: 22 }}>Read on {p.source ?? "the original site"} <span className="arr">→</span></a>
-                  : <Link className="btn" href={href} style={{ marginTop: 22 }}>Read post <span className="arr">→</span></Link>}
-              </div>
-            </article>
-          );
-        })}
-        {posts.length === 0 && <p className="empty">No posts yet.</p>}
-      </div>
-      <div className="after-list" />
     </section>
   );
 }

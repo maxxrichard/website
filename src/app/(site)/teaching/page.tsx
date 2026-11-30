@@ -1,36 +1,44 @@
 import { getProfile, getTeaching } from "@/lib/queries";
 import { renderMarkdown } from "@/lib/markdown";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import Picture from "@/components/Picture";
 
 export const metadata = { title: "Teaching", description: "Courses and seminars taught by Maxx Richard Rahman.", alternates: { canonical: "/teaching" } };
 
 export default async function TeachingPage() {
   const [profile, items] = await Promise.all([getProfile(), getTeaching()]);
   return (
-    <section className="container teaching-wrap">
-      <div data-reveal>
-        <p className="eyebrow" style={{ textAlign: "center" }}>Courses &amp; seminars</p>
-        <h1 className="h-xl" style={{ marginTop: 10 }}>Teaching</h1>
-        {profile?.teachingIntro && <div className="intro serif" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.teachingIntro) }} />}
-      </div>
-      <div className="teaching-grid">
-        {items.map((t, i) => {
-          const terms = (t.terms ?? t.term).split(",").map((s) => s.trim()).filter(Boolean);
-          return (
-            <article className="course" key={t.id} data-reveal style={{ ["--i" as string]: i % 3 }}>
-              {t.image && (
-                <div className="course-img">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={t.image} alt={t.course} loading="lazy" />
-                </div>
-              )}
-              <div className="course-body">
-                <h2 className="course-title">{t.url ? <a className="link-u" href={t.url} target="_blank" rel="noreferrer">{t.course}</a> : t.course}</h2>
-                {t.description && <p className="course-text">{t.description}</p>}
-                <div className="course-terms">{terms.map((term) => <span className="pill static" key={term}>{term}</span>)}</div>
-              </div>
-            </article>
-          );
-        })}
+    <section className="section section--first">
+      <div className="wrap">
+        <div className="grid12 items-start gap-y-6" style={{ marginBottom: "var(--head-gap)" }}>
+          <h1 className="t-h1 col-span-12 lg:col-span-5">Teaching</h1>
+          {profile?.teachingIntro && <div className="prose col-span-12 lg:col-span-6 lg:col-start-7" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.teachingIntro) }} />}
+        </div>
+        <div className="card-grid">
+          {items.map((t) => {
+            const terms = (t.terms ?? t.term ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+            return (
+              <Card key={t.id} className="h-full">
+                {t.image && <Picture className="aspect-[4/3] overflow-hidden bg-surface-2" imgClassName="size-full object-cover" src={t.image} alt="" width={400} height={300} />}
+                <CardHeader>
+                  <CardTitle>
+                    <h2>{t.url ? <a className="link-quiet" href={t.url} target="_blank" rel="noreferrer">{t.course}</a> : t.course}</h2>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-1 flex-col gap-5">
+                  {t.description && <p className="text-[16px] leading-[1.6]">{t.description}</p>}
+                  {terms.length > 0 && (
+                    <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="Terms taught">
+                      {terms.map((term) => <li key={term}><Badge variant="outline" className="nums">{term}</Badge></li>)}
+                    </ul>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+        {items.length === 0 && <p className="t-muted">No courses have been listed yet.</p>}
       </div>
     </section>
   );

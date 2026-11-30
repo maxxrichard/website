@@ -2,96 +2,120 @@ import Link from "next/link";
 import { getProfile, getSocialLinks, getPublications, getNews, getProjects, getTeaching } from "@/lib/queries";
 import { renderMarkdown, renderAuthors, formatDateDots } from "@/lib/markdown";
 import SocialIcons from "@/components/SocialIcons";
-import StatsStrip from "@/components/StatsStrip";
+import HeroMedia from "@/components/HeroMedia";
+import Reveal from "@/components/Reveal";
+import Picture from "@/components/Picture";
+import { initials } from "@/lib/text";
+import HomePicks, { type Pick } from "@/components/HomePicks";
+import { Button, Arrow } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 export const metadata = { alternates: { canonical: "/" } };
+
+const HOME_NEWS = 6;
 
 export default async function HomePage() {
   const [profile, socials, pubs, news, projects, teaching] = await Promise.all([
     getProfile(), getSocialLinks(), getPublications(), getNews({ publishedOnly: true }), getProjects(), getTeaching(),
   ]);
   if (!profile) return null;
-  const recent = pubs.filter((p) => p.highlight).slice(0, 3);
+
   const poster = profile.heroImage ?? "/images/site/hero-poster.jpg";
   const firstYear = Math.min(...pubs.map((p) => p.year), new Date().getFullYear());
-  const stats = [
-    { label: "Publications", value: pubs.length },
-    { label: "Research projects", value: projects.length },
-    { label: "Courses taught", value: teaching.length },
-    { label: "Years of research", value: Math.max(1, new Date().getFullYear() - firstYear + 1), suffix: "+" },
+  const facts = [
+    { label: "Publications", value: String(pubs.length), href: "/publications" },
+    { label: "Research projects", value: String(projects.length), href: "/research" },
+    { label: "Courses taught", value: String(teaching.length), href: "/teaching" },
+    { label: "Years of research", value: `${Math.max(1, new Date().getFullYear() - firstYear + 1)}+`, href: "/about" },
   ];
+  const picks: Pick[] = pubs.filter((p) => p.highlight).slice(0, 3).map((p) => {
+    const doi = p.doi ? (p.doi.startsWith("http") ? p.doi : `https://doi.org/${p.doi}`) : null;
+    const paper = p.paperUrl ?? p.pdfUrl ?? doi;
+    return { id: p.id, title: p.title, authorsHtml: renderAuthors(p.authors), year: p.year, venue: p.venue, venueTag: p.venueTag, href: paper ?? `/publications#pub-${p.id}`, external: Boolean(paper), image: p.image };
+  });
+  const latest = news[0];
+  const nameLen = profile.fullName.length;
 
   return (
     <>
       <section className="hero">
-        <div className="hero-media" aria-hidden="true">
-          {profile.heroVideo
-            ? <video src={profile.heroVideo} poster={poster} autoPlay muted loop playsInline preload="metadata" />
-            // eslint-disable-next-line @next/next/no-img-element
-            : <img src={poster} alt="" />}
-        </div>
-        <div className="container hero-content">
-          <h1 className="hero-name">{profile.fullName}</h1>
-          <p className="hero-sub">{profile.heroSubtitle ?? profile.jobTitle}</p>
-          <SocialIcons socials={socials} />
-          {profile.heroTagline && <p className="hero-tagline">{profile.heroTagline}</p>}
-          {profile.heroText && <p className="hero-text">{profile.heroText}</p>}
-        </div>
-        <div className="scroll-cue" aria-hidden="true" />
-      </section>
-
-      <div className="container"><StatsStrip stats={stats} /></div>
-
-      <section className="section">
-        <div className="container two-col about-home">
-          <div className="portrait-wrap" data-reveal>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="portrait" src={profile.avatar ?? "/images/site/portrait.jpg"} alt={profile.fullName} />
-          </div>
-          <div data-reveal style={{ ["--i" as string]: 1 }}>
-            <p className="eyebrow">Profile</p>
-            <h2 className="h-lg" style={{ marginTop: 10 }}>About Me</h2>
-            <div className="prose serif" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.aboutMarkdown) }} />
-            <div className="btn-row"><Link href="/about" className="btn">Discover More <span className="arr">→</span></Link></div>
-          </div>
-        </div>
-      </section>
-
-      {recent.length > 0 && (
-        <section className="section paper">
-          <div className="container two-col pubs-home">
-            <div data-reveal>
-              <p className="eyebrow">Selected work</p>
-              <h2 className="h-lg" style={{ marginTop: 10 }}>Recent<br />Publications</h2>
+        <div className="wrap grid12">
+          <div className="hero-text enter">
+            <h1 className="hero-name t-h1" data-long={nameLen > 44 ? 2 : nameLen > 26 ? 1 : 0}>{profile.fullName}</h1>
+            <p className="hero-role t-lead">{profile.heroSubtitle ?? profile.jobTitle}</p>
+            {profile.heroTagline && <p className="hero-tagline">{profile.heroTagline}</p>}
+            {profile.heroText && <p className="hero-copy">{profile.heroText}</p>}
+            <div className="hero-actions">
+              <Button asChild><Link href="/publications">Read the publications <Arrow /></Link></Button>
+              <Button asChild variant="secondary"><Link href="/research">See the research</Link></Button>
             </div>
-            <div>
-              {recent.map((p, i) => (
-                <div className="home-pub" key={p.id} data-reveal style={{ ["--i" as string]: i + 1 }}>
-                  <span className="pub-authors" dangerouslySetInnerHTML={{ __html: renderAuthors(p.authors) }} /> ({p.year}). <span className="pub-title">{p.title}.</span>{" "}
-                  <span className="pub-venue">{p.venue.replace(/\.$/, "")}</span>
+            <div className="hero-social"><SocialIcons socials={socials} /></div>
+          </div>
+          <div className="hero-visual">
+            <HeroMedia video={profile.heroVideo} poster={poster} />
+            {latest && (
+              <div className="fact-card">
+                <p className="t-label t-muted flex items-center gap-2"><span className="dot" aria-hidden="true" />Latest news · <time dateTime={latest.date} className="nums">{formatDateDots(latest.date)}</time></p>
+                <p className="mt-1.5 line-clamp-3 text-[15px] leading-[1.4] font-medium">
+                  {latest.url ? <a className="link-quiet" href={latest.url} target="_blank" rel="noreferrer">{latest.title}</a> : <Link className="link-quiet" href="/news">{latest.title}</Link>}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="about-h">
+        <div className="wrap grid12 gap-y-10">
+          <div className="col-span-12 md:col-span-5">
+            <Reveal className="w-full max-w-[520px]">
+              <Picture className="frame aspect-square" src={profile.avatar ?? "/images/site/portrait.jpg"} alt={profile.fullName} width={520} height={520}
+                fallback={<span className="frame-initials" aria-hidden="true">{initials(profile.fullName)}</span>} />
+            </Reveal>
+          </div>
+          <div className="col-span-12 min-w-0 md:col-span-6 md:col-start-7">
+            <h2 id="about-h" className="t-h2">About me</h2>
+            <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.aboutMarkdown) }} />
+            <dl className="facts">
+              {facts.map((f) => (
+                <div className="fact" key={f.label}>
+                  <dt className="t-label t-muted order-2"><Link className="link-quiet" href={f.href}>{f.label}</Link></dt>
+                  <dd className="nums">{f.value}</dd>
                 </div>
               ))}
-              <Link href="/publications" className="btn" data-reveal style={{ ["--i" as string]: 4 }}>Explore All Publications <span className="arr">→</span></Link>
-            </div>
+            </dl>
+            <div className="mt-8"><Button asChild variant="secondary"><Link href="/about">More about me <Arrow /></Link></Button></div>
           </div>
+        </div>
+      </section>
+
+      {picks.length > 0 && (
+        <section className="section" aria-labelledby="pubs-h">
+          <HomePicks picks={picks}>
+            <h2 id="pubs-h" className="t-h2">Recent publications</h2>
+            <div className="mt-6"><Button asChild variant="secondary"><Link href="/publications">Explore all publications <Arrow /></Link></Button></div>
+          </HomePicks>
         </section>
       )}
 
       {news.length > 0 && (
-        <section className="section">
-          <div className="container two-col news-home">
-            <div data-reveal>
-              <p className="eyebrow">Updates</p>
-              <h2 className="h-lg" style={{ marginTop: 10 }}>News</h2>
+        <section className="section section--surface" aria-labelledby="news-h">
+          <div className="wrap grid12">
+            <div className="split-head">
+              <h2 id="news-h" className="t-h2">News</h2>
+              {news.length > HOME_NEWS && <div className="mt-6"><Button asChild variant="secondary"><Link href="/news">All news <Arrow /></Link></Button></div>}
             </div>
-            <div className="news-list">
-              {news.map((n, i) => (
-                <div className="news-row" key={n.id} data-reveal style={{ ["--i" as string]: Math.min(i, 5) }}>
-                  <time dateTime={n.date}>{formatDateDots(n.date)}</time>
-                  <div>{n.url ? <a className="link-u" href={n.url} target="_blank" rel="noreferrer">{n.title}</a> : n.title}<span className="cat">{n.category}</span></div>
-                </div>
+            <ul className="split-body rows">
+              {news.slice(0, HOME_NEWS).map((n) => (
+                <li className="row ledger-row" key={n.id}>
+                  <time dateTime={n.date} className="nums">{formatDateDots(n.date)}</time>
+                  <div className="min-w-0">
+                    <p className="text-[18px] leading-[1.45]">{n.url ? <a className="link-quiet" href={n.url} target="_blank" rel="noreferrer">{n.title}</a> : n.title}</p>
+                    {n.category && <Badge variant="outline" className="mt-2">{n.category}</Badge>}
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Work_Sans, Forum } from "next/font/google";
-import "./base.css";
+import { Newsreader, Hanken_Grotesk } from "next/font/google";
 import { getProfile } from "@/lib/queries";
 import { siteUrl } from "@/lib/site-url";
 
-const workSans = Work_Sans({ subsets: ["latin"], weight: ["200", "300", "400", "500", "600"], variable: "--font-sans", display: "swap" });
-const forum = Forum({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-newsreader", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getProfile().catch(() => null);
@@ -40,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${workSans.variable} ${forum.variable}`}>
+    <html lang="en" className={`${newsreader.variable} ${hanken.variable}`}>
       <body>{children}</body>
     </html>
   );

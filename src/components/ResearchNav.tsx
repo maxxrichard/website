@@ -12,13 +12,11 @@ export default function ResearchNav({ items }: { items: { slug: string; title: s
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [items]);
+  if (items.length < 2) return null;
   return (
-    <nav className="research-nav" aria-label="Projects">
+    <nav className="toc" aria-label="Projects">
       {items.map((i) => (
-        <a key={i.slug} href={`#${i.slug}`} className={active === i.slug ? "active" : ""}
-          onClick={(e) => { e.preventDefault(); document.getElementById(i.slug)?.scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", `#${i.slug}`); }}>
-          <span className="dot" />{i.title}
-        </a>
+        <a key={i.slug} href={`#${i.slug}`} aria-current={active === i.slug ? "true" : undefined}>{i.title}</a>
       ))}
     </nav>
   );
