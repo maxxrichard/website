@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 
 export const metadata = { alternates: { canonical: "/" } };
 
-const HOME_NEWS = 6;
+const HOME_NEWS = 5;
 
 export default async function HomePage() {
   const [profile, socials, pubs, news, projects, teaching] = await Promise.all([
@@ -38,7 +38,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" data-enter>
         <div className="wrap grid12">
           <div className="hero-text enter">
             <h1 className="hero-name t-h1" data-long={nameLen > 44 ? 2 : nameLen > 26 ? 1 : 0}>{profile.fullName}</h1>
@@ -65,15 +65,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section section--surface" aria-labelledby="about-h">
-        <div className="wrap grid12 gap-y-10">
-          <div className="col-span-12 md:col-span-5">
-            <Reveal className="w-full max-w-[520px]">
-              <Picture className="frame aspect-square" src={profile.avatar ?? "/images/site/portrait.jpg"} alt={profile.fullName} width={520} height={520}
-                fallback={<span className="frame-initials" aria-hidden="true">{initials(profile.fullName)}</span>} />
-            </Reveal>
-          </div>
-          <div className="col-span-12 min-w-0 md:col-span-6 md:col-start-7">
+      <section className="section section--surface screen" aria-labelledby="about-h">
+        <div className="wrap grid12 items-start gap-y-10">
+          <div className="col-span-12 min-w-0 md:col-span-5">
             <h2 id="about-h" className="t-h2">About me</h2>
             <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.aboutMarkdown) }} />
             <dl className="facts">
@@ -86,11 +80,17 @@ export default async function HomePage() {
             </dl>
             <div className="mt-8"><Button asChild variant="secondary"><Link href="/about">More about me <Arrow /></Link></Button></div>
           </div>
+          <div className="col-span-12 md:col-span-6 md:col-start-7">
+            <Reveal className="w-full max-w-[400px]">
+              <Picture className="frame aspect-square" src={profile.avatar ?? "/images/site/portrait.jpg"} alt={profile.fullName} width={520} height={520}
+                fallback={<span className="frame-initials" aria-hidden="true">{initials(profile.fullName)}</span>} />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {picks.length > 0 && (
-        <section className="section" aria-labelledby="pubs-h">
+        <section className="section screen" aria-labelledby="pubs-h">
           <HomePicks picks={picks}>
             <h2 id="pubs-h" className="t-h2">Recent publications</h2>
             <div className="mt-6"><Button asChild variant="secondary"><Link href="/publications">Explore all publications <Arrow /></Link></Button></div>
@@ -99,11 +99,10 @@ export default async function HomePage() {
       )}
 
       {news.length > 0 && (
-        <section className="section section--surface" aria-labelledby="news-h">
+        <section className="section section--surface screen" aria-labelledby="news-h">
           <div className="wrap grid12">
             <div className="split-head">
               <h2 id="news-h" className="t-h2">News</h2>
-              {news.length > HOME_NEWS && <div className="mt-6"><Button asChild variant="secondary"><Link href="/news">All news <Arrow /></Link></Button></div>}
             </div>
             <ul className="split-body rows">
               {news.slice(0, HOME_NEWS).map((n) => (
@@ -115,6 +114,7 @@ export default async function HomePage() {
                   </div>
                 </li>
               ))}
+              <li className="pt-6"><Button asChild variant="secondary"><Link href="/news">All news <Arrow /></Link></Button></li>
             </ul>
           </div>
         </section>

@@ -16,7 +16,7 @@ export default function Header({ logo, name }: { logo: string | null; name: stri
   const primary = NAV_ITEMS.filter((i) => i.href !== "/" && i.href !== "/contact");
 
   return (
-    <header className="site-header">
+    <header className="site-header nav">
       <div className="wrap">
         <a className="skip-link" href="#content">Skip to content</a>
         <Link href="/" className="brand" aria-label={`${name}, home`}>
@@ -25,7 +25,7 @@ export default function Header({ logo, name }: { logo: string | null; name: stri
           <span className="brand-name">{name}</span>
         </Link>
 
-        <NavigationMenu viewport={false} className="hidden min-[1100px]:flex" aria-label="Main">
+        <NavigationMenu className="hidden min-[1100px]:flex" aria-label="Main">
           <NavigationMenuList>
             {primary.map((item) => {
               const active = isActive(pathname, item.href);

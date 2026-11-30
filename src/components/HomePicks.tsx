@@ -1,9 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Arrow } from "@/components/ui/button";
-import Reveal from "@/components/Reveal";
 
 export type Pick = { id: number; title: string; authorsHtml: string; year: number; venue: string; venueTag: string | null; href: string; external: boolean; image: string | null };
 
@@ -14,6 +13,12 @@ export type Pick = { id: number; title: string; authorsHtml: string; year: numbe
 export default function HomePicks({ picks, children }: { picks: Pick[]; children: React.ReactNode }) {
   const [active, setActive] = useState(picks.find((p) => p.image)?.id ?? null);
   const [failed, setFailed] = useState<number[]>([]);
+  const figure = useRef<HTMLDivElement>(null);
+  // A file that failed before hydration never fires onError, so check once on mount.
+  useEffect(() => {
+    const broken = [...(figure.current?.querySelectorAll("img") ?? [])].filter((i) => i.complete && i.naturalWidth === 0).map((i) => Number(i.dataset.id));
+    if (broken.length) setFailed((f) => [...new Set([...f, ...broken])]);
+  }, []);
   const withImage = picks.filter((p) => p.image && !failed.includes(p.id));
 
   return (
@@ -21,12 +26,12 @@ export default function HomePicks({ picks, children }: { picks: Pick[]; children
       <div className="picks-aside">
         {children}
         {withImage.length > 0 && (
-          <Reveal className="picks-figure" aria-hidden>
+          <div className="picks-figure" aria-hidden="true" ref={figure}>
             {withImage.map((p) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.id} src={p.image!} alt="" loading="lazy" data-active={active === p.id || withImage.length === 1} onError={() => setFailed((f) => [...f, p.id])} />
+              <img key={p.id} src={p.image!} alt="" data-id={p.id} data-active={active === p.id || withImage.length === 1} onError={() => setFailed((f) => [...f, p.id])} />
             ))}
-          </Reveal>
+          </div>
         )}
       </div>
       <ol className="picks-list rows">
