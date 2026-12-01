@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getProfile, getSocialLinks, getPublications, getNews, getProjects, getTeaching, getResearchAreas, getReviewing } from "@/lib/queries";
+import { getProfile, getSocialLinks, getPublications, getNews, getProjects, getTeaching, getResearchAreas } from "@/lib/queries";
 import { renderMarkdown, renderAuthors, formatDateDots } from "@/lib/markdown";
 import { initials } from "@/lib/text";
 import SocialIcons from "@/components/SocialIcons";
@@ -17,8 +17,8 @@ export const metadata = { alternates: { canonical: "/" } };
 const HOME_NEWS = 5;
 
 export default async function HomePage() {
-  const [profile, socials, pubs, news, projects, teaching, areas, reviewing] = await Promise.all([
-    getProfile(), getSocialLinks(), getPublications(), getNews({ publishedOnly: true }), getProjects(), getTeaching(), getResearchAreas(), getReviewing(),
+  const [profile, socials, pubs, news, projects, teaching, areas] = await Promise.all([
+    getProfile(), getSocialLinks(), getPublications(), getNews({ publishedOnly: true }), getProjects(), getTeaching(), getResearchAreas(),
   ]);
   if (!profile) return null;
 
@@ -35,11 +35,6 @@ export default async function HomePage() {
     const paper = p.paperUrl ?? p.pdfUrl ?? doi;
     return { id: p.id, title: p.title, authorsHtml: renderAuthors(p.authors), year: p.year, venue: p.venue, venueTag: p.venueTag, href: paper ?? `/publications#pub-${p.id}`, external: Boolean(paper), image: p.image };
   });
-  // Venues published at or reviewed for, without the year and without repository labels.
-  const venues = Array.from(new Set([
-    ...pubs.map((p) => p.venueTag?.replace(/\s*(19|20)\d{2}$/, "").trim() ?? ""),
-    ...reviewing.map((r) => r.venue),
-  ].filter((v) => v && !/^(arxiv|phd thesis|thesis|preprint)$/i.test(v))));
   const latest = news[0];
   const nameLen = profile.fullName.length;
 
@@ -62,7 +57,7 @@ export default async function HomePage() {
           {latest && (
             <div className="fact-card enter-late">
               <p className="t-label t-muted flex items-center gap-2"><span className="dot" aria-hidden="true" />Latest news · <time dateTime={latest.date} className="nums">{formatDateDots(latest.date)}</time></p>
-              <p className="mt-1.5 line-clamp-3 text-[15px] leading-[1.4] font-semibold">
+              <p className="mt-1.5 line-clamp-3 text-[15px] leading-[1.4] font-medium">
                 {latest.url ? <a className="link-quiet" href={latest.url} target="_blank" rel="noreferrer">{latest.title}</a> : <Link className="link-quiet" href="/news">{latest.title}</Link>}
               </p>
             </div>
@@ -79,15 +74,6 @@ export default async function HomePage() {
           </dl>
         </div>
       </section>
-
-      {venues.length > 2 && (
-        <section className="dark pb-[clamp(40px,5vw,72px)] pt-10" aria-labelledby="venues-h">
-          <div className="wrap" data-reveal>
-            <h2 id="venues-h" className="t-small t-muted mb-4 !font-sans !font-normal !tracking-normal">Published at and reviewing for</h2>
-            <ul className="venues">{venues.map((v) => <li className="venue" key={v}>{v}</li>)}</ul>
-          </div>
-        </section>
-      )}
 
       <section className="section" aria-labelledby="about-h">
         <div className="wrap grid12 items-center gap-y-12">
@@ -113,7 +99,7 @@ export default async function HomePage() {
                 return (
                   <li className="area" key={a.id} data-reveal>
                     <Icon aria-hidden="true" />
-                    <p className="t-h3 mt-5 font-display font-semibold">{a.title}</p>
+                    <p className="t-h3 mt-5 font-display">{a.title}</p>
                     <p className="t-muted mt-2 text-[16px] leading-[1.55]">{a.description}</p>
                   </li>
                 );
@@ -158,7 +144,7 @@ export default async function HomePage() {
                 <li className="row ledger-row" key={n.id} data-reveal>
                   <time dateTime={n.date} className="nums">{formatDateDots(n.date)}</time>
                   <div className="min-w-0">
-                    <p className="text-[19px] leading-[1.4] font-medium">{n.url ? <a className="link-quiet" href={n.url} target="_blank" rel="noreferrer">{n.title}</a> : n.title}</p>
+                    <p className="text-[17px] leading-[1.45]">{n.url ? <a className="link-quiet" href={n.url} target="_blank" rel="noreferrer">{n.title}</a> : n.title}</p>
                     {n.category && <Badge variant="secondary" className="mt-2">{n.category}</Badge>}
                   </div>
                 </li>

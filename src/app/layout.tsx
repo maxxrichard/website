@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Schibsted_Grotesk } from "next/font/google";
+import { Work_Sans } from "next/font/google";
 import { getProfile } from "@/lib/queries";
 import { siteUrl } from "@/lib/site-url";
 
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
-const schibsted = Schibsted_Grotesk({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-schibsted", display: "swap" });
+const workSans = Work_Sans({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-work", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getProfile().catch(() => null);
@@ -39,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${schibsted.variable}`}>
+    <html lang="en" className={`${workSans.variable}`}>
       <body>{children}</body>
     </html>
   );

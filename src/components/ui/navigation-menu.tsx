@@ -26,7 +26,7 @@ function NavigationMenuLink({ className, ...props }: React.ComponentProps<typeof
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "relative inline-flex h-11 items-center px-3 text-[15px] font-medium whitespace-nowrap text-white/80 transition-colors duration-200 after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-right after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 after:ease-[cubic-bezier(.23,1,.32,1)] hover:text-white hover:after:origin-left hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[active=true]:text-gold data-[active=true]:after:scale-x-100",
+        "relative inline-flex h-11 items-center px-3 text-[15px] font-normal whitespace-nowrap text-white/80 transition-colors duration-200 after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-right after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 after:ease-[cubic-bezier(.23,1,.32,1)] hover:text-white hover:after:origin-left hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[active=true]:text-gold data-[active=true]:after:scale-x-100",
         className
       )}
       {...props}

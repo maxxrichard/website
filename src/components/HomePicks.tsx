@@ -43,7 +43,7 @@ export default function HomePicks({ picks, children }: { picks: Pick[]; children
                   {p.venueTag && <Badge variant="secondary">{p.venueTag}</Badge>}
                   <span className="t-small t-muted nums">{p.year}</span>
                 </span>
-                <span className="pick-title t-h3 mt-2 block font-display font-semibold">{p.title}</span>
+                <span className="pick-title t-h3 mt-2 block font-display">{p.title}</span>
                 <span className="authors t-small mt-2 block" dangerouslySetInnerHTML={{ __html: p.authorsHtml }} />
                 <span className="t-venue mt-1 block text-[15.5px]">{p.venue.replace(/\.$/, "")}</span>
               </span>

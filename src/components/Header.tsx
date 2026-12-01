@@ -59,7 +59,7 @@ export default function Header({ logo, name }: { logo: string | null; name: stri
             </SheetTrigger>
             <SheetContent side="top" className="dark h-dvh gap-0 overflow-y-auto overscroll-contain border-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
               <SheetHeader className="flex h-[var(--nav)] flex-none flex-row items-center border-b border-line px-[var(--gut)] py-0">
-                <SheetTitle className="font-display text-xl font-semibold tracking-[-0.01em]">Menu</SheetTitle>
+                <SheetTitle className="font-display text-xl font-medium tracking-[-0.01em]">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Site navigation</SheetDescription>
               </SheetHeader>
               <nav className="sheet-links px-[var(--gut)] pb-8" aria-label="Main">

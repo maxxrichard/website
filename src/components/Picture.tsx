@@ -21,7 +21,7 @@ type Props = {
  */
 export default function Picture({ src, alt, className, imgClassName, width, height, eager, href, fallback }: Props) {
   const ref = useRef<HTMLImageElement>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(!src);
   // An error that fired before hydration never reaches onError, so check once on mount.
   useEffect(() => { const img = ref.current; if (img && img.complete && img.naturalWidth === 0) setFailed(true); }, []);
 

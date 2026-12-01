@@ -30,7 +30,7 @@ export default function ProjectShowcase({ projects }: { projects: ShowcaseProjec
             <Link href={`/research/${p.slug}`} className="showcase-row" data-active={p.slug === active}
               onMouseEnter={() => setActive(p.slug)} onFocus={() => setActive(p.slug)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {ok(p) ? <img className="thumb" src={p.image!} alt="" data-slug={p.slug} onError={() => setFailed((f) => [...f, p.slug])} /> : <span className="thumb" />}
+              {ok(p) ? <img className="thumb" src={p.image!} alt="" data-slug={p.slug} onError={() => setFailed((f) => [...f, p.slug])} /> : <span className="thumb thumb--name" aria-hidden="true">{p.title.slice(0, 2)}</span>}
               <span className="min-w-0">
                 <span className="showcase-title block">{p.title}</span>
                 <span className="t-small mt-1.5 block">{p.category}{p.status ? ` · ${p.status}` : ""}</span>
@@ -47,6 +47,7 @@ export default function ProjectShowcase({ projects }: { projects: ShowcaseProjec
               // eslint-disable-next-line @next/next/no-img-element
               <img key={p.slug} src={p.image!} alt="" data-slug={p.slug} data-active={p.slug === current.slug} onError={() => setFailed((f) => [...f, p.slug])} />
             ))}
+            {!ok(current) && <span key={current.slug} className="project-card-name dark animate-in fade-in duration-300">{current.title}</span>}
           </div>
           <p key={current.slug} className="t-muted mt-5 line-clamp-4 animate-in fade-in duration-300">{current.summary}</p>
         </div>

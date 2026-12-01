@@ -84,8 +84,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {(prev || next) && (
         <section className="section !py-[clamp(48px,6vw,80px)]" aria-label="More projects">
           <nav className="wrap pager" aria-label="Projects">
-            {prev ? <Link href={`/research/${prev.slug}`} data-dir="prev"><span className="t-small t-muted">Previous project</span><span className="t-h3 font-display font-semibold">{prev.title}</span></Link> : <span />}
-            {next && <Link href={`/research/${next.slug}`} data-dir="next"><span className="t-small t-muted">Next project</span><span className="t-h3 font-display font-semibold">{next.title}</span></Link>}
+            {prev ? <Link href={`/research/${prev.slug}`} data-dir="prev"><span className="t-small t-muted">Previous project</span><span className="t-h3 font-display">{prev.title}</span></Link> : <span />}
+            {next && <Link href={`/research/${next.slug}`} data-dir="next"><span className="t-small t-muted">Next project</span><span className="t-h3 font-display">{next.title}</span></Link>}
           </nav>
         </section>
       )}

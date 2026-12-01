@@ -45,15 +45,15 @@ and **Social links**.
 - Home: full-screen dark hero with the talk video (`Profile → Hero video`, poster image as fallback; it has a pause button and stays paused under reduced motion or data saving), counters that count up, the venues published at and reviewed for, research focus, a project index whose picture follows the row under the pointer, selected publications that link to their paper, and the latest news.
 - Research: an overview of project cards, filterable by research area. Every project has its own page at `/research/<slug>` with status, period, partners, links, its text and the publications linked to it.
 - Publications: filter by type and year, live search, expandable abstracts, one-click **Copy citation** and **Copy BibTeX**, and a `#pub-<id>` anchor on every entry.
-- About: experience and education as timelines, and the reviewing record as a venue-by-year table (pick a year to highlight it).
+- About: experience and education as timelines, and the reviewing record as one row per year (select a venue to pick it out in every year).
 - Contact: labelled form that keeps what was typed when a send fails.
-- Everywhere: blocks rise in as they are scrolled to, a gold reading-progress bar, hover and press feedback, a back-to-top button, a full-screen menu on phones, visible keyboard focus and a skip link. Motion respects `prefers-reduced-motion`, and all content is visible without JavaScript.
+- Everywhere: blocks rise in as they are scrolled to, a gold reading-progress bar, buttons that fill on hover, a back-to-top button, a full-screen menu on phones, visible keyboard focus and a skip link. Motion respects `prefers-reduced-motion`, and all content is visible without JavaScript.
 
 ### Design system
 
 The public site uses Tailwind CSS v4 with [shadcn/ui](https://ui.shadcn.com) components in `src/components/ui/`, restyled to the
 site's direction. All tokens (palette, type scale, spacing, radius, easing) live at the top of `src/app/site.css`: the site's
-black, white and gold, with Bricolage Grotesque for display type and Schibsted Grotesk for text. Sections switch ground with a
+black, white and gold, set in Work Sans (light for headings, regular for text). Buttons are outlined and fill on hover. Sections switch ground with a
 `dark` class; the tokens follow. The admin panel keeps its own stylesheet (`src/app/admin/admin.css`) and is not affected.
 
 ### Linking publications to projects, and the reviewing record

@@ -29,7 +29,7 @@ export default async function BlogsPage() {
                   {p.coverImage && <Picture className="frame" imgClassName="!h-auto" src={p.coverImage} alt="" width={520} height={325} />}
                 </div>
                 <div className="media-text">
-                  <p className="t-small t-muted"><span className="t-gold font-semibold">{p.source ?? "Blog"}</span> · <time dateTime={p.publishedAt} className="nums">{formatDateDots(p.publishedAt)}</time>{p.readingMinutes ? ` · ${p.readingMinutes} min read` : ""}</p>
+                  <p className="t-small t-muted"><span className="t-gold font-medium">{p.source ?? "Blog"}</span> · <time dateTime={p.publishedAt} className="nums">{formatDateDots(p.publishedAt)}</time>{p.readingMinutes ? ` · ${p.readingMinutes} min read` : ""}</p>
                   <h2 className="t-h2 mt-3"><A {...linkProps} className="link-quiet">{p.title}</A></h2>
                   {p.excerpt && <p className="measure mt-4">{p.excerpt}</p>}
                   {tags.length > 0 && <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Topics">{tags.map((t) => <li key={t}><Badge variant="outline">{t}</Badge></li>)}</ul>}

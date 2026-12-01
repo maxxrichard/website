@@ -28,7 +28,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <article>
       <PageBand title={p.title}
         before={<p className="mb-6"><Link href="/blogs" className="link-quiet t-small inline-flex min-h-11 items-center gap-2"><Arrow className="rotate-180" /> All posts</Link></p>}>
-        <p className="t-small t-muted mt-6"><span className="t-gold font-semibold">{p.source ?? "Blog"}</span> · <time dateTime={p.publishedAt} className="nums">{formatDateDots(p.publishedAt)}</time>{p.readingMinutes ? ` · ${p.readingMinutes} min read` : ""}</p>
+        <p className="t-small t-muted mt-6"><span className="t-gold font-medium">{p.source ?? "Blog"}</span> · <time dateTime={p.publishedAt} className="nums">{formatDateDots(p.publishedAt)}</time>{p.readingMinutes ? ` · ${p.readingMinutes} min read` : ""}</p>
       </PageBand>
       <div className="section">
         <div className="wrap">

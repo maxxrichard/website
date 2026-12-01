@@ -28,7 +28,8 @@ export default function ProjectsGrid({ projects }: { projects: GridProject[] }) 
         {shown.map((p) => (
           <div key={p.slug} data-reveal>
             <article className="project-card h-full">
-              {p.image && <Picture className="project-card-media" src={p.image} alt="" width={880} height={495} />}
+              <Picture className="project-card-media" src={p.image ?? ""} alt="" width={880} height={495}
+                fallback={<span className="project-card-name dark" aria-hidden="true">{p.title}</span>} />
               <span className="go" aria-hidden="true"><Arrow /></span>
               <div className="project-card-body">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -36,7 +37,7 @@ export default function ProjectsGrid({ projects }: { projects: GridProject[] }) 
                   {p.status && <span className="status t-small" data-status={p.status}>{p.status}</span>}
                   {p.period && <span className="t-small t-muted nums">{p.period}</span>}
                 </p>
-                <h2 className="t-h2 !text-[clamp(24px,2.3vw,34px)]"><Link href={`/research/${p.slug}`}>{p.title}</Link></h2>
+                <h2 className="t-h2 !text-[clamp(20px,1.7vw,26px)]"><Link href={`/research/${p.slug}`}>{p.title}</Link></h2>
                 {p.summary && <p className="line-clamp-3 text-[16px] leading-[1.6] text-[var(--ink-2)]">{p.summary}</p>}
                 <p className="t-small t-muted mt-auto pt-2">
                   {p.publications > 0 ? `${p.publications} related ${p.publications === 1 ? "publication" : "publications"}` : "Open the project"}

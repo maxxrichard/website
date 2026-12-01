@@ -13,7 +13,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageBand title="Contact information">
-        {profile.email && <p className="mt-8"><a className="footer-mail" href={`mailto:${profile.email}`}>{profile.email}</a></p>}
+        {profile.email && <p className="mt-8"><a className="link t-lead break-all" href={`mailto:${profile.email}`}>{profile.email}</a></p>}
         {profile.secondaryEmail && <p className="mt-3"><a className="link-quiet break-all" href={`mailto:${profile.secondaryEmail}`}>{profile.secondaryEmail}</a></p>}
         <SocialIcons socials={socials} className="mt-8" />
       </PageBand>
@@ -23,7 +23,7 @@ export default async function ContactPage() {
             <h2 className="t-h2">Where to find me</h2>
             <address className="mt-8 grid gap-5 not-italic">
               <div>
-                {profile.affiliation && <p className="t-lead font-semibold">{profile.affiliationUrl ? <a className="link-quiet" href={profile.affiliationUrl} target="_blank" rel="noreferrer">{profile.affiliation}</a> : profile.affiliation}</p>}
+                {profile.affiliation && <p className="t-lead font-medium">{profile.affiliationUrl ? <a className="link-quiet" href={profile.affiliationUrl} target="_blank" rel="noreferrer">{profile.affiliation}</a> : profile.affiliation}</p>}
                 {(profile.addressLine1 || profile.addressLine2) && <p className="t-muted mt-1">{profile.addressLine1}{profile.addressLine1 && profile.addressLine2 && <br />}{profile.addressLine2}</p>}
               </div>
               {profile.phone && <p><a className="link-quiet nums" href={`tel:${tel}`}>{profile.phone}</a></p>}
