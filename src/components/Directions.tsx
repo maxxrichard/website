@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import type { ResearchArea } from "@/db/schema";
 import { Arrow } from "@/components/ui/button";
+import DirectionGlyph from "@/components/DirectionGlyph";
 
 const GROUPS: [string, string][] = [["method", "Methods"], ["domain", "Domains"]];
 
@@ -51,6 +52,7 @@ function Group({ label, items }: { label: string; items: ResearchArea[] }) {
             </li>
           ))}
         </ul>
+        <div className="dir-foot">
         {hasDetails && (
           <div className="dir-details">
             {items.map((a, i) => (
@@ -63,6 +65,10 @@ function Group({ label, items }: { label: string; items: ResearchArea[] }) {
             ))}
           </div>
         )}
+          <div className="dir-glyphs" aria-hidden="true">
+            {items.map((a, i) => <span key={a.id} data-active={i === active}><DirectionGlyph name={a.icon} /></span>)}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { getProfile, getEducation, getExperience, getReviewing, getResearchAreas } from "@/lib/queries";
+import { getProfile, getEducation, getExperience, getReviewing, getResearchAreas, getPublications, getProjects } from "@/lib/queries";
 import { renderMarkdown } from "@/lib/markdown";
 import { yearRange } from "@/lib/text";
 import PageBand from "@/components/PageBand";
@@ -10,31 +10,26 @@ import { Button } from "@/components/ui/button";
 export const metadata = { title: "About", description: "About Maxx Richard Rahman: biography, education, professional experience and reviewing.", alternates: { canonical: "/about" } };
 
 export default async function AboutPage() {
-  const [profile, edu, exp, reviewing, areas] = await Promise.all([getProfile(), getEducation(), getExperience(), getReviewing(), getResearchAreas()]);
-  // The band opens with the one-sentence statement from the home page; the longer text reads in columns below it.
-  const statement = (profile?.aboutMarkdown ?? "").split(/\n\s*\n/)[0] ?? "";
-  const more = (profile?.aboutPageMarkdown ?? "").trim();
-  const lead = more ? statement : (profile?.aboutMarkdown ?? "");
+  const [profile, edu, exp, reviewing, areas, pubs, projects] = await Promise.all([getProfile(), getEducation(), getExperience(), getReviewing(), getResearchAreas(), getPublications(), getProjects()]);
+  // The opener reads like the other pages: a short intro and a row of figures.
+  const intro = (profile?.aboutPageMarkdown ?? "").trim() || (profile?.aboutMarkdown ?? "").split(/\n\s*\n/)[0];
   const venues = new Set(reviewing.map((r) => r.venue)).size;
+  const stats = [
+    { label: "Publications", value: pubs.length },
+    { label: "Research projects", value: projects.length },
+    { label: "Venues reviewed for", value: venues },
+  ].filter((s) => s.value > 0);
   const years = new Set(reviewing.map((r) => r.year)).size;
   return (
     <>
-      <PageBand title="About me"
+      <PageBand title="About me" stats={stats}
         aside={profile?.aboutPageImage ? <Picture className="frame aspect-[4/3]" src={profile.aboutPageImage} alt={`${profile.fullName} giving a talk`} width={640} height={480} eager /> : undefined}>
-        <div className="about-intro mt-7" dangerouslySetInnerHTML={{ __html: renderMarkdown(lead) }} />
+        {intro && <div className="prose prose--lead mt-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(intro) }} />}
         {profile?.cvUrl && <div className="mt-8"><Button asChild><a href={profile.cvUrl} target="_blank" rel="noreferrer">Curriculum vitae</a></Button></div>}
       </PageBand>
 
-      {more && (
-        <section className="section" aria-label="Background, methods and applications">
-          <div className="wrap">
-            <div className="bio-columns" data-reveal dangerouslySetInnerHTML={{ __html: renderMarkdown(more, { headingOffset: 0 }) }} />
-          </div>
-        </section>
-      )}
-
       {areas.length > 0 && (
-        <section className="section section--surface" aria-labelledby="dir-h">
+        <section className="section" aria-labelledby="dir-h">
           <div className="wrap">
             <h2 id="dir-h" className="t-h2" style={{ marginBottom: "var(--head-gap)" }} data-reveal>Research directions</h2>
             <Directions areas={areas} />
@@ -43,7 +38,7 @@ export default async function AboutPage() {
       )}
 
       {exp.length > 0 && (
-        <section className="section" aria-labelledby="exp-h">
+        <section className="section section--surface" aria-labelledby="exp-h">
           <div className="wrap grid12">
             <h2 id="exp-h" className="t-h2 split-head" data-reveal>Experience</h2>
             <ol className="split-body timeline">
@@ -61,7 +56,7 @@ export default async function AboutPage() {
       )}
 
       {edu.length > 0 && (
-        <section className="section section--surface" aria-labelledby="edu-h">
+        <section className="section" aria-labelledby="edu-h">
           <div className="wrap grid12">
             <h2 id="edu-h" className="t-h2 split-head" data-reveal>Education</h2>
             <ol className="split-body timeline">
@@ -86,7 +81,7 @@ export default async function AboutPage() {
       )}
 
       {reviewing.length > 0 && (
-        <section className="section" id="reviewing" aria-labelledby="rev-h">
+        <section className="section section--surface" id="reviewing" aria-labelledby="rev-h">
           <div className="wrap grid12">
             <div className="split-head" data-reveal>
               <h2 id="rev-h" className="t-h2">Reviewing</h2>

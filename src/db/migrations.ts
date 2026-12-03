@@ -138,5 +138,24 @@ export const migrations: Migration[] = [
     "statements": [
       "-- Topics in the About statement capitalised; statement opens with 'My research focuses on'.\nUPDATE `profile` SET `about_markdown` = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(`about_markdown`, '**foundation models**', '**Foundation Models**'), '**agentic AI**', '**Agentic AI**'), '**anomaly detection** methods', '**Anomaly Detection** methods'), '**protein folding** and', '**Protein Folding** and'), '**neurodegenerative disease**.', '**Neurodegenerative Disease**.'), 'My research interest lies in the development of', 'My research focuses on the development of') WHERE `about_markdown` LIKE 'My research interest lies in%';"
     ]
+  },
+  {
+    "name": "0009_directions_reorder_about_page",
+    "statements": [
+      "-- Research directions renamed, merged and reordered; About statement and About page intro reworded.\nUPDATE `profile` SET `about_markdown` = 'My research focuses on **Machine Learning**, **Foundation Models** and **Agentic Framework**, with applications in *Protein Folding* and *Healthcare*.\n\n- **Education** PhD in Computer Science, Saarland University\n- **Research** More than seven years of experience, with publications at ICML, NeurIPS, AAAI, IJCAI, IEEE and Nature\n- **Funding** Principal applicant and lead of the BMFTR-funded PathFold project, with Saarland University and DZNE' WHERE `about_markdown` LIKE 'My research %';",
+      "UPDATE `profile` SET `about_page_markdown` = 'I am a Senior Researcher (AI) at the German Research Center for Artificial Intelligence (DFKI). My research focuses on **Machine Learning**, **Foundation Models** and **Agentic Framework**, with applications in **Protein Folding** and **Healthcare**.' WHERE `about_page_markdown` LIKE '## Background%';",
+      "UPDATE `research_areas` SET `title` = 'Agentic Framework', `icon` = 'network' WHERE `title` = 'Agentic AI';",
+      "UPDATE `research_areas` SET `title` = 'LLM Pre-training', `icon` = 'book' WHERE `title` = 'Pre-training';",
+      "DELETE FROM `research_areas` WHERE `title` = 'Neurodegenerative Disease';",
+      "UPDATE `research_areas` SET `description` = 'Medical language models and the early detection of neurodegenerative diseases such as Alzheimer''s, from longitudinal clinical data.', `url` = '/research/health-ai', `icon` = 'medkit' WHERE `title` = 'Healthcare';",
+      "UPDATE `research_areas` SET `sort_order` = 1 WHERE `title` = 'Machine Learning';",
+      "UPDATE `research_areas` SET `sort_order` = 2 WHERE `title` = 'Foundation Models';",
+      "UPDATE `research_areas` SET `sort_order` = 3 WHERE `title` = 'Agentic Framework';",
+      "UPDATE `research_areas` SET `sort_order` = 4 WHERE `title` = 'LLM Pre-training';",
+      "UPDATE `research_areas` SET `sort_order` = 5 WHERE `title` = 'Anomaly Detection';",
+      "UPDATE `research_areas` SET `sort_order` = 6 WHERE `title` = 'Protein Folding';",
+      "UPDATE `research_areas` SET `sort_order` = 7 WHERE `title` = 'Healthcare';",
+      "UPDATE `research_areas` SET `sort_order` = 8 WHERE `title` = 'Sports Doping';"
+    ]
   }
 ];

@@ -195,7 +195,7 @@ export const resources: Record<string, ResourceDef> = {
       { name: "description", label: "Description", type: "textarea", required: true },
       { name: "kind", label: "Group", type: "select", required: true, options: ["method", "domain"], default: "method", width: "half", list: true, help: "method = a computer-science topic (Methods column); domain = where it is applied (Domains column)." },
       { name: "url", label: "Link (optional)", type: "text", width: "half", placeholder: "/research/pathfold", help: "Makes the entry a link, for example to a project page." },
-      { name: "icon", label: "Icon (not shown at present)", type: "select", options: ["flask", "pulse", "analytics", "chat", "medkit", "fitness", "network", "sparkles", "book", "school", "news"], default: "flask", width: "half" },
+      { name: "icon", label: "Graphic beside the description", type: "select", options: ["flask", "pulse", "analytics", "chat", "medkit", "fitness", "network", "sparkles", "book", "school", "news"], default: "flask", width: "half" },
       { name: "sortOrder", label: "Sort order", type: "number", default: 0, width: "half" },
     ],
   },
