@@ -8,6 +8,7 @@ const rhombus = (cy: number) => `M70 ${cy - 16} 26 ${cy} 70 ${cy + 16} 114 ${cy}
 const G: Record<string, React.ReactNode> = {
   // machine learning: observations, the fitted curve and its uncertainty band
   analytics: (<>
+    <path className="soft" d="M30 94c38-8 58-46 88-58s48-20 62-24l2 26c-12 4-28 10-58 22s-52 54-92 60Z" />
     <path d="M24 16v104h160" />
     {[[36, 104], [46, 96], [54, 106], [64, 90], [72, 96], [82, 76], [90, 84], [100, 62], [110, 66], [120, 50], [132, 52], [142, 38], [156, 36], [170, 24]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.5" />)}
     <path className="acc" d="M30 108C70 100 90 60 120 48s50-22 62-26" />
@@ -39,6 +40,7 @@ const G: Record<string, React.ReactNode> = {
   </>),
   // anomaly detection: a series inside its expected band, and the one point that leaves it
   pulse: (<>
+    <rect className="soft" x="12" y="52" width="176" height="46" />
     <path d="M12 52h176M12 98h176" strokeDasharray="2 5" />
     <path d="M12 76l12-6 12 10 12-12 12 10 12-6 12 10 12-12 12 6 12-10 8-48 8 62 12-8 12 6 12-8 16 4" />
     <circle className="acc" cx="128" cy="18" r="10" />
@@ -54,6 +56,7 @@ const G: Record<string, React.ReactNode> = {
   </>),
   // healthcare: a signal over time and the irregular visits it is sampled at
   medkit: (<>
+    <path className="soft" d="M14 58h26l8-16 12 40 12-58 10 46 8-12h26l6-8 8 16 6-8h50v54H14Z" />
     <path className="acc" d="M14 58h26l8-16 12 40 12-58 10 46 8-12h26l6-8 8 16 6-8h50" />
     <path d="M14 112h172" />
     {[26, 52, 70, 112, 130, 172].map((x) => <circle key={x} cx={x} cy="112" r="4" fill="var(--bg)" />)}
@@ -63,14 +66,22 @@ const G: Record<string, React.ReactNode> = {
   fitness: (<>
     <path d="M24 18h34M30 18v86a11 11 0 0 0 22 0V18" />
     <path className="acc fill" d="M30 64h22v40a11 11 0 0 1-22 0V64Z" />
+    <rect className="soft" x="80" y="50" width="108" height="48" />
     <path d="M80 50h108M80 98h108" strokeDasharray="2 5" />
     <path d="M88 78l16-6 16 10 16-10 16-44 16 50 16-4" />
     {[[88, 78], [104, 72], [120, 82], [136, 72], [168, 78], [184, 74]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3.5" fill="var(--bg)" />)}
     <circle className="acc fill" cx="152" cy="28" r="5" />
   </>),
+// multimodal learning: an image, a time series and text merged into one representation
   chat: (<>
-    <path d="M30 24h140v72H92l-28 22V96H30V24Z" />
-    <path className="acc" d="M52 48h96M52 68h60" />
+    <rect x="14" y="12" width="46" height="32" rx="6" /><path d="M20 38l10-12 8 8 6-5 10 9" /><circle cx="48" cy="21" r="3" />
+    <rect x="14" y="54" width="46" height="32" rx="6" /><path d="M20 74l6-6 6 8 6-12 6 8 8-6" />
+    <rect x="14" y="96" width="46" height="32" rx="6" /><path d="M22 106h30M22 113h22M22 120h26" />
+    <path d="M60 28c26 0 22 36 44 40M60 70h44M60 112c26 0 22-36 44-40" />
+    <circle className="acc fill" cx="120" cy="70" r="16" />
+    <path d="M136 70h14m-6-6 6 6-6 6" />
+    <rect className="soft" x="156" y="40" width="32" height="60" rx="6" /><rect x="156" y="40" width="32" height="60" rx="6" />
+    <path d="M164 54h16M164 64h16M164 74h10M164 84h14" />
   </>),
 };
 

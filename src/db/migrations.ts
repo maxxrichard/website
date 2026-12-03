@@ -176,5 +176,18 @@ export const migrations: Migration[] = [
       "UPDATE `experience` SET `sort_order` = `sort_order` + 1 WHERE `sort_order` >= 2 AND NOT EXISTS (SELECT 1 FROM `experience` WHERE `role` = 'Postdoctoral Researcher');",
       "INSERT INTO `experience` (`role`, `organization`, `organization_url`, `location`, `start_date`, `end_date`, `description`, `sort_order`) SELECT 'Postdoctoral Researcher', 'Saarland University', 'https://www.uni-saarland.de', 'Germany', '2026', NULL, 'Principal applicant and lead of PathFold, a BMFTR-funded project (€0.7 Mio., 2026 to 2029) with DFKI and DZNE on how proteins fold and misfold over time.', 2 WHERE NOT EXISTS (SELECT 1 FROM `experience` WHERE `role` = 'Postdoctoral Researcher');"
     ]
+  },
+  {
+    "name": "0011_multimodal_and_project_publications",
+    "statements": [
+      "-- Multimodal Learning replaces LLM Pre-training; sports-doping bullets; experience text; PathFold partners removed; publications linked to projects.\nUPDATE `research_areas` SET `title` = 'Multimodal Learning', `description` = 'Learning from several kinds of data at once: clinical records, imaging and biomarkers, measured at irregular intervals over years.', `highlights` = 'LongMoE, a trajectory-aware mixture of experts for longitudinal multimodal learning\nCAMOS, a coupled oscillatory state-space model for multimodal clinical time series\nDiGAN, a diffusion-guided attention network for early Alzheimer''s detection (AAAI 2026)', `icon` = 'chat' WHERE `title` = 'LLM Pre-training';",
+      "UPDATE `research_areas` SET `highlights` = '3S-Project: detecting urine sample swapping from longitudinal steroid profiles\nEPOPredict and MARVIN: detection of rhEPO misuse and identical steroid profiles\nWith the World Anti-Doping Agency, the German Sport University Cologne and the University of Copenhagen' WHERE `title` = 'Sports Doping';",
+      "UPDATE `experience` SET `description` = 'LLM pre-training and multimodal learning. Pre-trained and released MedLLM, an open medical language model, and designed LongMoE, a mixture-of-experts model for longitudinal multimodal clinical data.' WHERE `role` = 'Senior Researcher (AI)' AND `description` LIKE '%SciAgent%';",
+      "UPDATE `projects` SET `partners` = NULL WHERE `slug` = 'pathfold';",
+      "UPDATE `publications` SET `project_slug` = 'marvin', `paper_url` = 'https://www.nature.com/articles/s41598-026-43502-y' WHERE `title` LIKE 'Detection of Sample Swapping in Anti-doping Investigations%';",
+      "UPDATE `publications` SET `project_slug` = 'epopredict', `paper_url` = 'https://link.springer.com/chapter/10.1007/978-3-031-67256-9_6' WHERE `title` = 'Generative AI in Anti-Doping Analysis in Sports';",
+      "UPDATE `publications` SET `project_slug` = 'health-ai' WHERE `title` LIKE 'DiGAN:%';",
+      "UPDATE `publications` SET `project_slug` = '3s-project' WHERE `title` LIKE 'STT-LLM:%';"
+    ]
   }
 ];

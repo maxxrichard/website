@@ -19,7 +19,7 @@ export default async function PublicationsPage() {
   return (
     <>
       <PageBand title="Publications" stats={stats}>
-        <p className="t-lead measure mt-6 text-[var(--ink-2)]">Peer-reviewed papers, book chapters and theses. Filter by type or year, search, open abstracts, and copy a citation with one click.</p>
+        <p className="t-lead measure mt-6 text-[var(--ink-2)]">Peer-reviewed papers, book chapters and theses.</p>
       </PageBand>
       <section className="section !pt-[clamp(40px,5vw,72px)]">
         <div className="wrap"><PublicationsBrowser items={items} /></div>
