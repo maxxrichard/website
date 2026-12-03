@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
           {p.image && (
             <div className="col-span-12 lg:sticky lg:top-[calc(var(--nav)+32px)] lg:col-span-5" data-reveal="clip">
-              <Picture className="frame aspect-[3/2]" src={p.image} alt="" width={720} height={480} eager />
+              <Picture className="frame" imgClassName="!h-auto" src={p.image} alt="" width={720} height={405} eager />
             </div>
           )}
         </div>

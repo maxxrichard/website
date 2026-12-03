@@ -42,7 +42,7 @@ and **Social links**.
 
 ### Interactive features
 
-- Home: full-screen dark hero with the talk video (`Profile → Hero video`, poster image as fallback; it has a pause button and stays paused under reduced motion or data saving), counters that count up, the venues published at and reviewed for, research focus, a project index whose picture follows the row under the pointer, selected publications that link to their paper, and the latest news.
+- Home: full-screen dark hero with the talk video (`Profile → Hero video`, poster image as fallback; it has a pause button and stays paused under reduced motion or data saving), counters that count up, research directions in two groups (Methods and Domains), a project index whose picture follows the row under the pointer, selected publications that link to their paper, and the latest news.
 - Research: an overview of project cards, filterable by research area. Every project has its own page at `/research/<slug>` with status, period, partners, links, its text and the publications linked to it.
 - Publications: filter by type and year, live search, expandable abstracts, one-click **Copy citation** and **Copy BibTeX**, and a `#pub-<id>` anchor on every entry.
 - About: experience and education as timelines, and the reviewing record as one row per year (select a venue to pick it out in every year).
@@ -60,6 +60,8 @@ black, white and gold, set in Work Sans (light for headings, regular for text). 
 
 - **Publications → "Research project (slug)"**: enter a project's slug (for example `epopredict`) and the publication is listed on
   that project's page. The first links were set from the titles; check them under Publications in the admin.
+- **Research areas** (admin, under the About group): each entry belongs to the *method* or the *domain* group and may carry a
+  link, for example to a project page. They appear as "Methods" and "Domains" on the home and About pages.
 - **Reviewing** (admin, under the About group): one entry per venue and year. Use the same venue spelling every year so the years
   line up in one row.
 

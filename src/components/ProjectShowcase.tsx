@@ -49,7 +49,7 @@ export default function ProjectShowcase({ projects }: { projects: ShowcaseProjec
             ))}
             {!ok(current) && <span key={current.slug} className="project-card-name dark animate-in fade-in duration-300">{current.title}</span>}
           </div>
-          <p key={current.slug} className="t-muted mt-5 line-clamp-4 animate-in fade-in duration-300">{current.summary}</p>
+          <p key={current.slug} className="t-muted mt-5 line-clamp-3 animate-in fade-in duration-300">{current.summary}</p>
         </div>
       )}
     </div>

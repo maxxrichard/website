@@ -80,6 +80,8 @@ export const researchAreas = sqliteTable("research_areas", {
   description: text("description").notNull(),
   icon: text("icon").notNull().default("flask"), // key of an icon in the icon map
   sortOrder: integer("sort_order").notNull().default(0),
+  kind: text("kind").notNull().default("method"), // "method" (a computer-science topic) or "domain" (where it is applied)
+  url: text("url"), // optional link, e.g. /research/pathfold
 });
 
 export const projects = sqliteTable("projects", {

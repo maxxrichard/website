@@ -1,15 +1,16 @@
-import { getProfile, getEducation, getExperience, getReviewing } from "@/lib/queries";
+import { getProfile, getEducation, getExperience, getReviewing, getResearchAreas } from "@/lib/queries";
 import { renderMarkdown } from "@/lib/markdown";
 import { yearRange } from "@/lib/text";
 import PageBand from "@/components/PageBand";
 import Picture from "@/components/Picture";
 import ReviewingList from "@/components/ReviewingList";
+import Directions from "@/components/Directions";
 import { Button } from "@/components/ui/button";
 
 export const metadata = { title: "About", description: "About Maxx Richard Rahman: biography, education, professional experience and reviewing.", alternates: { canonical: "/about" } };
 
 export default async function AboutPage() {
-  const [profile, edu, exp, reviewing] = await Promise.all([getProfile(), getEducation(), getExperience(), getReviewing()]);
+  const [profile, edu, exp, reviewing, areas] = await Promise.all([getProfile(), getEducation(), getExperience(), getReviewing(), getResearchAreas()]);
   const venues = new Set(reviewing.map((r) => r.venue)).size;
   const years = new Set(reviewing.map((r) => r.year)).size;
   return (
@@ -20,8 +21,17 @@ export default async function AboutPage() {
         {profile?.cvUrl && <div className="mt-8"><Button asChild><a href={profile.cvUrl} target="_blank" rel="noreferrer">Curriculum vitae</a></Button></div>}
       </PageBand>
 
+      {areas.length > 0 && (
+        <section className="section" aria-labelledby="dir-h">
+          <div className="wrap">
+            <h2 id="dir-h" className="t-h2" style={{ marginBottom: "var(--head-gap)" }} data-reveal>Research directions</h2>
+            <Directions areas={areas} />
+          </div>
+        </section>
+      )}
+
       {exp.length > 0 && (
-        <section className="section" aria-labelledby="exp-h">
+        <section className="section section--surface" aria-labelledby="exp-h">
           <div className="wrap grid12">
             <h2 id="exp-h" className="t-h2 split-head" data-reveal>Experience</h2>
             <ol className="split-body timeline">
@@ -39,7 +49,7 @@ export default async function AboutPage() {
       )}
 
       {edu.length > 0 && (
-        <section className="section section--surface" aria-labelledby="edu-h">
+        <section className="section" aria-labelledby="edu-h">
           <div className="wrap grid12">
             <h2 id="edu-h" className="t-h2 split-head" data-reveal>Education</h2>
             <ol className="split-body timeline">
@@ -64,7 +74,7 @@ export default async function AboutPage() {
       )}
 
       {reviewing.length > 0 && (
-        <section className="section" id="reviewing" aria-labelledby="rev-h">
+        <section className="section section--surface" id="reviewing" aria-labelledby="rev-h">
           <div className="wrap grid12">
             <div className="split-head" data-reveal>
               <h2 id="rev-h" className="t-h2">Reviewing</h2>

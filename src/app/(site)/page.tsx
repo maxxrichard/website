@@ -8,7 +8,7 @@ import CountUp from "@/components/CountUp";
 import Picture from "@/components/Picture";
 import HomePicks, { type Pick } from "@/components/HomePicks";
 import ProjectShowcase from "@/components/ProjectShowcase";
-import { areaIcons } from "@/components/Icons";
+import Directions from "@/components/Directions";
 import { Button, Arrow } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -91,20 +91,8 @@ export default async function HomePage() {
           </div>
         </div>
         {areas.length > 0 && (
-          <div className="wrap mt-[clamp(56px,7vw,96px)]">
-            <h3 className="t-h3 mb-6" data-reveal>Research focus</h3>
-            <ul className="areas">
-              {areas.map((a) => {
-                const Icon = areaIcons[a.icon] ?? areaIcons.flask;
-                return (
-                  <li className="area" key={a.id} data-reveal>
-                    <Icon aria-hidden="true" />
-                    <p className="t-h3 mt-5 font-display">{a.title}</p>
-                    <p className="t-muted mt-2 text-[length:var(--t-desc)] leading-[1.55]">{a.description}</p>
-                  </li>
-                );
-              })}
-            </ul>
+          <div className="wrap mt-[clamp(48px,6vw,88px)]">
+            <Directions areas={areas} />
           </div>
         )}
       </section>
