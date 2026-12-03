@@ -29,7 +29,7 @@ export async function seedDatabase(db: Db): Promise<void> {
     heroSubtitle: "Senior Researcher (AI) | DFKI\n(German Research Center for Artificial Intelligence)",
     heroTagline: "Physicist turned into Computer Scientist",
     heroText: "Dedicated to advancing the field of artificial intelligence through innovative research and academic contributions.",
-    aboutMarkdown: `My research interest lies in the development of **foundation models**, **agentic AI** and **anomaly detection** methods, with applications in **protein folding** and **neurodegenerative disease**.
+    aboutMarkdown: `My research focuses on the development of **Foundation Models**, **Agentic AI** and **Anomaly Detection** methods, with applications in **Protein Folding** and **Neurodegenerative Disease**.
 
 - **Education** PhD in Computer Science, Saarland University
 - **Research** More than seven years of experience, with first-author papers at ICML, NeurIPS, AAAI and IJCAI

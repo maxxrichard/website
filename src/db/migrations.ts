@@ -132,5 +132,11 @@ export const migrations: Migration[] = [
       "UPDATE `research_areas` SET `sort_order` = 8 WHERE `title` = 'Sports Doping';",
       "UPDATE `research_areas` SET `sort_order` = 9 WHERE `title` = 'Healthcare';"
     ]
+  },
+  {
+    "name": "0008_capitalised_topics",
+    "statements": [
+      "-- Topics in the About statement capitalised; statement opens with 'My research focuses on'.\nUPDATE `profile` SET `about_markdown` = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(`about_markdown`, '**foundation models**', '**Foundation Models**'), '**agentic AI**', '**Agentic AI**'), '**anomaly detection** methods', '**Anomaly Detection** methods'), '**protein folding** and', '**Protein Folding** and'), '**neurodegenerative disease**.', '**Neurodegenerative Disease**.'), 'My research interest lies in the development of', 'My research focuses on the development of') WHERE `about_markdown` LIKE 'My research interest lies in%';"
+    ]
   }
 ];
