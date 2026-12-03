@@ -1,47 +1,69 @@
+"use client";
+
 import Link from "next/link";
+import { useId, useState } from "react";
 import type { ResearchArea } from "@/db/schema";
 import { Arrow } from "@/components/ui/button";
 
 const GROUPS: [string, string][] = [["method", "Methods"], ["domain", "Domains"]];
 
 /**
- * Research directions in two groups side by side: the computer-science methods and the
- * domains they are applied to. An entry with a link opens its project page.
+ * Research directions as two rows of keywords: the computer-science methods and the domains
+ * they are applied to. One keyword per row is selected (pointing at it, focusing it or tapping
+ * it selects it) and its description, with the link to its project, shows underneath. Every
+ * description stays in the page, stacked in one cell, so the row never changes height.
  */
 export default function Directions({ areas }: { areas: ResearchArea[] }) {
   if (areas.length === 0) return null;
   const kindOf = (a: ResearchArea) => (a.kind === "domain" ? "domain" : "method");
   return (
-    <div className="directions">
+    <div className="directions" data-reveal>
       {GROUPS.map(([kind, label]) => {
         const items = areas.filter((a) => kindOf(a) === kind);
-        if (items.length === 0) return null;
-        return (
-          <section key={kind} aria-label={label} data-reveal>
-            <h3 className="direction-group">{label}</h3>
-            <ul className="rows">
-              {items.map((a) => {
-                const body = (
-                  <>
-                    <span className="min-w-0">
-                      <span className="direction-title">{a.title}</span>
-                      {a.description && <span className="direction-desc">{a.description}</span>}
-                    </span>
-                    {a.url && <span className="go" aria-hidden="true"><Arrow /></span>}
-                  </>
-                );
-                return (
-                  <li className="row" key={a.id}>
-                    {a.url
-                      ? (a.url.startsWith("/") ? <Link href={a.url} className="direction arrow-row">{body}</Link> : <a href={a.url} target="_blank" rel="noreferrer" className="direction arrow-row">{body}</a>)
-                      : <div className="direction">{body}</div>}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        );
+        return items.length > 0 ? <Group key={kind} label={label} items={items} /> : null;
       })}
     </div>
+  );
+}
+
+function Group({ label, items }: { label: string; items: ResearchArea[] }) {
+  const [active, setActive] = useState(0);
+  const uid = useId();
+  const hasDetails = items.some((a) => a.description || a.url);
+  return (
+    <section className="dir-row" aria-label={label}>
+      <h3 className="dir-label">{label}</h3>
+      <div className="min-w-0">
+        <ul className="dir-words">
+          {items.map((a, i) => (
+            <li key={a.id}>
+              <button
+                type="button"
+                className="dir-word"
+                aria-pressed={i === active}
+                aria-describedby={a.description ? `${uid}-${i}` : undefined}
+                onClick={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") setActive(i); }}
+              >
+                {a.title}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {hasDetails && (
+          <div className="dir-details">
+            {items.map((a, i) => (
+              <p className="dir-detail" key={a.id} data-active={i === active}>
+                {a.description && <span id={`${uid}-${i}`}>{a.description}</span>}
+                {a.url && (a.url.startsWith("/")
+                  ? <Link href={a.url} className="dir-link">View the project <Arrow /></Link>
+                  : <a href={a.url} target="_blank" rel="noreferrer" className="dir-link">View the project <Arrow /></a>)}
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

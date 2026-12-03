@@ -29,10 +29,9 @@ export async function seedDatabase(db: Db): Promise<void> {
     heroSubtitle: "Senior Researcher (AI) | DFKI\n(German Research Center for Artificial Intelligence)",
     heroTagline: "Physicist turned into Computer Scientist",
     heroText: "Dedicated to advancing the field of artificial intelligence through innovative research and academic contributions.",
-    aboutMarkdown: `I pre-train **foundation models** and build **anomaly detection** methods for longitudinal data, and apply them to **protein folding**, **neurodegenerative disease** and **anti-doping**.
+    aboutMarkdown: `My research interest lies in the development of **foundation models**, **agentic AI** and **anomaly detection** methods, with applications in **protein folding** and **neurodegenerative disease**.
 
-- **Position** Senior Researcher (AI) at the German Research Center for Artificial Intelligence (DFKI)
-- **Education** PhD in Computer Science, Saarland University, and MSc in Physics, University of Bonn
+- **Education** PhD in Computer Science, Saarland University
 - **Research** More than seven years of experience, with first-author papers at ICML, NeurIPS, AAAI and IJCAI
 - **Funding** Principal applicant and lead of the BMFTR-funded PathFold project, with Saarland University and DZNE`,
     aboutPageMarkdown: `## Background
@@ -113,14 +112,15 @@ I have first-author papers at ICML, NeurIPS, AAAI and IJCAI. At Saarland Univers
   ]);
 
   await db.insert(schema.researchAreas).values([
-    { kind: "method", title: "Machine Learning", description: "Statistical learning, time-series modelling and explainable AI.", icon: "analytics", url: null, sortOrder: 1 },
-    { kind: "method", title: "Foundation Models", description: "Large language models and protein language models, from architecture to evaluation.", icon: "sparkles", url: null, sortOrder: 2 },
-    { kind: "method", title: "Pre-training", description: "Data pipelines, tokenisation and curriculum-scheduled pre-training at scale.", icon: "network", url: null, sortOrder: 3 },
-    { kind: "method", title: "Anomaly Detection", description: "Finding anomalies in longitudinal and structural-temporal data.", icon: "pulse", url: null, sortOrder: 4 },
-    { kind: "domain", title: "Protein Folding", description: "How proteins fold and misfold over time, predicted from their sequence.", icon: "flask", url: "/research/pathfold", sortOrder: 5 },
-    { kind: "domain", title: "Neurodegenerative Disease", description: "Early detection of Alzheimer's disease from longitudinal clinical data.", icon: "medkit", url: "/research/health-ai", sortOrder: 6 },
-    { kind: "domain", title: "Sports Doping", description: "Detecting doping and sample swapping with the World Anti-Doping Agency.", icon: "fitness", url: "/research/3s-project", sortOrder: 7 },
-    { kind: "domain", title: "Healthcare", description: "Medical language models and multimodal clinical data.", icon: "chat", url: null, sortOrder: 8 },
+    { kind: "method", title: "Foundation Models", description: "Large language models and protein language models, from architecture to evaluation.", icon: "sparkles", url: null, sortOrder: 1 },
+    { kind: "method", title: "Agentic AI", description: "Language-model agents that reason, call tools and verify their results.", icon: "sparkles", url: null, sortOrder: 2 },
+    { kind: "method", title: "Anomaly Detection", description: "Finding anomalies in longitudinal and structural-temporal data.", icon: "pulse", url: null, sortOrder: 3 },
+    { kind: "method", title: "Pre-training", description: "Data pipelines, tokenisation and curriculum-scheduled pre-training at scale.", icon: "network", url: null, sortOrder: 4 },
+    { kind: "method", title: "Machine Learning", description: "Statistical learning, time-series modelling and explainable AI.", icon: "analytics", url: null, sortOrder: 5 },
+    { kind: "domain", title: "Protein Folding", description: "How proteins fold and misfold over time, predicted from their sequence.", icon: "flask", url: "/research/pathfold", sortOrder: 6 },
+    { kind: "domain", title: "Neurodegenerative Disease", description: "Early detection of Alzheimer's disease from longitudinal clinical data.", icon: "medkit", url: "/research/health-ai", sortOrder: 7 },
+    { kind: "domain", title: "Sports Doping", description: "Detecting doping and sample swapping with the World Anti-Doping Agency.", icon: "fitness", url: "/research/3s-project", sortOrder: 8 },
+    { kind: "domain", title: "Healthcare", description: "Medical language models and multimodal clinical data.", icon: "chat", url: null, sortOrder: 9 },
   ]);
 
   /* Research projects (order and text as on the website) ------------------ */
