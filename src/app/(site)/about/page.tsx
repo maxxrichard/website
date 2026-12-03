@@ -28,9 +28,9 @@ export default async function AboutPage() {
               {exp.map((x) => (
                 <li className="timeline-item" key={x.id} data-reveal>
                   <p className="t-small t-gold nums font-medium">{yearRange(x.startDate, x.endDate)}</p>
-                  <h3 className="t-h3 mt-1 !text-[clamp(19px,1.45vw,23px)]">{x.role}</h3>
+                  <h3 className="t-h3 mt-1 !text-[clamp(19px,1.45vw,23px)] max-sm:!text-[16.5px]">{x.role}</h3>
                   <p className="mt-1.5">{x.organizationUrl ? <a className="link" href={x.organizationUrl} target="_blank" rel="noreferrer">{x.organization}</a> : x.organization}{x.location ? `, ${x.location}` : ""}</p>
-                  {x.description && <p className="t-muted mt-2 max-w-[64ch] text-[16px]">{x.description}</p>}
+                  {x.description && <p className="t-muted mt-2 max-w-[64ch] text-[length:var(--t-desc)]">{x.description}</p>}
                 </li>
               ))}
             </ol>
@@ -46,16 +46,16 @@ export default async function AboutPage() {
               {edu.map((e) => (
                 <li className="timeline-item" key={e.id} data-reveal>
                   <p className="t-small t-gold nums font-medium">{yearRange(e.startYear, e.endYear)}</p>
-                  <h3 className="t-h3 mt-1 !text-[clamp(19px,1.45vw,23px)]">{e.degree}</h3>
+                  <h3 className="t-h3 mt-1 !text-[clamp(19px,1.45vw,23px)] max-sm:!text-[16.5px]">{e.degree}</h3>
                   <p className="mt-1.5">{e.institution}{e.location ? `, ${e.location}` : ""}</p>
                   {e.thesis && (
-                    <p className="t-muted mt-2 max-w-[64ch] text-[16px]">
+                    <p className="t-muted mt-2 max-w-[64ch] text-[length:var(--t-desc)]">
                       Thesis: {e.thesisUrl ? <a className="link" href={e.thesisUrl} target="_blank" rel="noreferrer">{e.thesis}</a> : e.thesis}
                       {e.codeUrl && <> · <a className="link" href={e.codeUrl} target="_blank" rel="noreferrer">Code</a></>}
                     </p>
                   )}
-                  {e.coursework && <p className="t-muted mt-2 max-w-[64ch] text-[16px]">Coursework: {e.coursework}</p>}
-                  {e.description && <p className="t-muted mt-2 max-w-[64ch] text-[16px]">{e.description}</p>}
+                  {e.coursework && <p className="t-muted mt-2 max-w-[64ch] text-[length:var(--t-desc)]">Coursework: {e.coursework}</p>}
+                  {e.description && <p className="t-muted mt-2 max-w-[64ch] text-[length:var(--t-desc)]">{e.description}</p>}
                 </li>
               ))}
             </ol>

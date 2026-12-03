@@ -33,7 +33,7 @@ export default async function HomePage() {
   const picks: Pick[] = pubs.filter((p) => p.highlight).slice(0, 3).map((p) => {
     const doi = p.doi ? (p.doi.startsWith("http") ? p.doi : `https://doi.org/${p.doi}`) : null;
     const paper = p.paperUrl ?? p.pdfUrl ?? doi;
-    return { id: p.id, title: p.title, authorsHtml: renderAuthors(p.authors), year: p.year, venue: p.venue, venueTag: p.venueTag, href: paper ?? `/publications#pub-${p.id}`, external: Boolean(paper), image: p.image };
+    return { id: p.id, title: p.title, authorsHtml: renderAuthors(p.authors), year: p.year, venue: p.venue, venueTag: p.venueTag, href: paper ?? `/publications#pub-${p.id}`, external: Boolean(paper) };
   });
   const latest = news[0];
   const nameLen = profile.fullName.length;
@@ -86,7 +86,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="col-span-12 lg:col-span-5 lg:col-start-8" data-reveal="clip">
-            <Picture className="frame aspect-square w-full max-w-[460px] lg:ml-auto" src={profile.avatar ?? "/images/site/portrait.jpg"} alt={profile.fullName} width={460} height={460}
+            <Picture className="frame aspect-square w-full max-w-[520px] max-sm:max-w-[300px] lg:ml-auto" src={profile.avatar ?? "/images/site/portrait.jpg"} alt={profile.fullName} width={520} height={520}
               fallback={<span className="frame-initials" aria-hidden="true">{initials(profile.fullName)}</span>} />
           </div>
         </div>
@@ -100,7 +100,7 @@ export default async function HomePage() {
                   <li className="area" key={a.id} data-reveal>
                     <Icon aria-hidden="true" />
                     <p className="t-h3 mt-5 font-display">{a.title}</p>
-                    <p className="t-muted mt-2 text-[16px] leading-[1.55]">{a.description}</p>
+                    <p className="t-muted mt-2 text-[length:var(--t-desc)] leading-[1.55]">{a.description}</p>
                   </li>
                 );
               })}
@@ -144,7 +144,7 @@ export default async function HomePage() {
                 <li className="row ledger-row" key={n.id} data-reveal>
                   <time dateTime={n.date} className="nums">{formatDateDots(n.date)}</time>
                   <div className="min-w-0">
-                    <p className="text-[17px] leading-[1.45]">{n.url ? <a className="link-quiet" href={n.url} target="_blank" rel="noreferrer">{n.title}</a> : n.title}</p>
+                    <p className="text-[length:var(--t-row)] leading-[1.45]">{n.url ? <a className="link-quiet" href={n.url} target="_blank" rel="noreferrer">{n.title}</a> : n.title}</p>
                     {n.category && <Badge variant="secondary" className="mt-2">{n.category}</Badge>}
                   </div>
                 </li>

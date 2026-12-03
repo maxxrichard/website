@@ -33,7 +33,7 @@ export default function ContactForm() {
       </div>
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" disabled={pending} className="max-sm:w-full">{pending ? "Sending…" : "Send the message"} {!pending && <Arrow />}</Button>
-        <p role={state && !state.ok ? "alert" : "status"} className={`text-[16px] ${state && !state.ok ? "text-destructive" : ""}`}>
+        <p role={state && !state.ok ? "alert" : "status"} className={`text-[length:var(--t-desc)] ${state && !state.ok ? "text-destructive" : ""}`}>
           {state?.ok ? state.message : state && !state.field ? state.message : ""}
         </p>
       </div>

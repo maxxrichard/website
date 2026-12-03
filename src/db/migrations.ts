@@ -78,5 +78,14 @@ export const migrations: Migration[] = [
       "UPDATE `projects` SET `status` = 'Ongoing' WHERE `slug` IN ('health-ai', 'pathfold');",
       "UPDATE `projects` SET `sort_order` = CASE `slug` WHEN 'health-ai' THEN 1 WHEN 'pathfold' THEN 2 WHEN '3s-project' THEN 3 WHEN 'epopredict' THEN 4 WHEN 'marvin' THEN 5 ELSE `sort_order` END WHERE `slug` IN ('health-ai', 'pathfold', '3s-project', 'epopredict', 'marvin');"
     ]
+  },
+  {
+    "name": "0004_senior_title_pathfold_image",
+    "statements": [
+      "-- Senior Researcher title on the home page, Health-AI spelling, PathFold picture, PathFold listed first.\nUPDATE `profile` SET `hero_subtitle` = REPLACE(`hero_subtitle`, 'Research Scientist (AI)', 'Senior Researcher (AI)'), `job_title` = REPLACE(`job_title`, 'Research Scientist (AI)', 'Senior Researcher (AI)');",
+      "UPDATE `projects` SET `title` = 'Health-AI', `summary` = REPLACE(`summary`, 'HEALTH-AI', 'Health-AI') WHERE `slug` = 'health-ai' AND `title` = 'HEALTH-AI';",
+      "UPDATE `projects` SET `image` = '/images/site/project-pathfold.jpg' WHERE `slug` = 'pathfold' AND (`image` IS NULL OR `image` = '');",
+      "UPDATE `projects` SET `sort_order` = CASE `slug` WHEN 'pathfold' THEN 1 WHEN 'health-ai' THEN 2 ELSE `sort_order` END WHERE `slug` IN ('pathfold', 'health-ai');"
+    ]
   }
 ];

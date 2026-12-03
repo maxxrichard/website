@@ -27,8 +27,8 @@ export default async function MediaPage() {
                 </div>
                 <div className="media-text">
                   <p className="t-small t-muted"><span className="t-gold font-medium">{m.outlet}</span> · <time dateTime={m.date} className="nums">{formatDateDots(m.date)}</time>{m.language ? ` · ${m.language}` : ""}</p>
-                  <h2 className="t-h2 mt-3 !text-[clamp(20px,1.7vw,26px)]">{m.url ? <a className="link-quiet" href={m.url} target="_blank" rel="noreferrer">{m.title}</a> : m.title}</h2>
-                  {m.description && <p className="mt-4 text-[16px] leading-[1.65]">{m.description}</p>}
+                  <h2 className="t-h2 mt-3 !text-[clamp(20px,1.7vw,26px)] max-sm:!text-[18px]">{m.url ? <a className="link-quiet" href={m.url} target="_blank" rel="noreferrer">{m.title}</a> : m.title}</h2>
+                  {m.description && <p className="mt-4 text-[length:var(--t-desc)] leading-[1.65]">{m.description}</p>}
                   {m.url && <p className="mt-5"><a className="link" href={m.url} target="_blank" rel="noreferrer">Open at {m.outlet}</a></p>}
                 </div>
               </article>

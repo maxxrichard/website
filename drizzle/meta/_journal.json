@@ -29,6 +29,13 @@
       "when": 1796085558468,
       "tag": "0003_content_update_2026_12",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796305106690,
+      "tag": "0004_senior_title_pathfold_image",
+      "breakpoints": true
     }
   ]
 }

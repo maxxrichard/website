@@ -34,7 +34,7 @@ export default async function TeachingPage() {
                       {(t.role || t.institution) && <p className="t-small t-muted">{[t.role, t.institution].filter(Boolean).join(" · ")}</p>}
                     </CardHeader>
                     <CardContent className="flex flex-1 flex-col gap-5">
-                      {t.description && <p className="text-[16px] leading-[1.6]">{t.description}</p>}
+                      {t.description && <p className="text-[length:var(--t-desc)] leading-[1.6]">{t.description}</p>}
                       {terms.length > 0 && (
                         <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="Terms taught">
                           {terms.map((term) => <li key={term}><Badge variant="outline" className="nums">{term}</Badge></li>)}

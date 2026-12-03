@@ -36,7 +36,7 @@ export default function PublicationsBrowser({ items }: { items: PubItem[] }) {
         </div>
         <div className="relative min-w-0">
           <label htmlFor={searchId} className="sr-only">Search publications</label>
-          <Input id={searchId} type="search" inputMode="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, author, venue" className="h-11 rounded-full px-5" />
+          <Input id={searchId} type="search" inputMode="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, author, venue" className="h-11 rounded-full px-5 max-sm:h-10" />
         </div>
       </div>
       <p className="t-small t-muted mt-3 nums" aria-live="polite">

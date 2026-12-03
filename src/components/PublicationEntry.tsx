@@ -41,7 +41,7 @@ export default function PublicationEntry({ pub, showYear = false }: { pub: PubIt
             </p>
           )}
           <h3 className="t-h3">{paper ? <a className="link-quiet" href={paper} target="_blank" rel="noreferrer">{pub.title}</a> : pub.title}</h3>
-          <p className="authors mt-2 text-[16px] leading-[1.5]" dangerouslySetInnerHTML={{ __html: pub.authorsHtml }} />
+          <p className="authors mt-2 text-[length:var(--t-desc)] leading-[1.5]" dangerouslySetInnerHTML={{ __html: pub.authorsHtml }} />
           <p className="t-venue mt-1">{pub.venue}</p>
           <div className="pub-actions">
             {pub.abstract && (

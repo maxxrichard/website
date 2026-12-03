@@ -22,9 +22,9 @@ export default async function NewsPage() {
                   <li className="row ledger-row" key={n.id} data-reveal>
                     <time dateTime={n.date} className="nums">{formatDateDots(n.date)}</time>
                     <div className="min-w-0">
-                      <p className="text-[17px] leading-[1.45]">{n.url ? <a className="link-quiet" href={n.url} target="_blank" rel="noreferrer">{n.title}</a> : n.title}</p>
+                      <p className="text-[length:var(--t-row)] leading-[1.45]">{n.url ? <a className="link-quiet" href={n.url} target="_blank" rel="noreferrer">{n.title}</a> : n.title}</p>
                       {n.category && <Badge variant="secondary" className="mt-2">{n.category}</Badge>}
-                      {n.bodyMarkdown && <div className="prose mt-3 text-[16px]" dangerouslySetInnerHTML={{ __html: renderMarkdown(n.bodyMarkdown, { headingOffset: 2 }) }} />}
+                      {n.bodyMarkdown && <div className="prose mt-3 text-[length:var(--t-desc)]" dangerouslySetInnerHTML={{ __html: renderMarkdown(n.bodyMarkdown, { headingOffset: 2 }) }} />}
                     </div>
                   </li>
                 ))}

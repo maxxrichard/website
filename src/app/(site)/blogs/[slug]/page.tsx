@@ -34,7 +34,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="wrap">
           <div className="mx-auto max-w-[720px]" data-reveal>
             {p.coverImage && <Picture className="frame mb-10" imgClassName="!h-auto" src={p.coverImage} alt="" width={720} height={405} eager />}
-            <div className="prose text-[18px]" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.contentMarkdown, { headingOffset: 1 }) }} />
+            <div className="prose text-[length:var(--t-read)]" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.contentMarkdown, { headingOffset: 1 }) }} />
             {p.externalUrl && <div className="mt-10"><Button asChild className="h-auto min-h-12 whitespace-normal py-2.5 text-left leading-[1.3]"><a href={p.externalUrl} target="_blank" rel="noreferrer">Read on {p.source ?? "the original site"} <Arrow /></a></Button></div>}
           </div>
         </div>
