@@ -21,10 +21,10 @@ const buttonVariants = cva(
         link: "h-auto px-0 text-foreground underline decoration-gold decoration-2 underline-offset-4",
       },
       size: {
-        default: "h-11 px-6 text-[15px] max-sm:h-10 max-sm:px-5 max-sm:text-sm",
+        default: "h-11 px-6 text-[15px] max-sm:h-10 max-sm:px-4 max-sm:text-[13px]",
         xs: "h-9 px-3.5 text-sm",
-        sm: "h-9 px-4 text-sm pointer-coarse:h-10 max-sm:text-[13px]",
-        lg: "h-12 px-7 text-base max-sm:h-11 max-sm:px-5 max-sm:text-sm",
+        sm: "h-9 px-4 text-sm pointer-coarse:h-10 max-sm:h-9 max-sm:px-3.5 max-sm:text-[12.5px]",
+        lg: "h-12 px-7 text-base max-sm:h-10 max-sm:px-[18px] max-sm:text-[13.5px]",
         icon: "size-11 max-sm:size-10",
         "icon-xs": "size-9",
         "icon-sm": "size-9 pointer-coarse:size-11",

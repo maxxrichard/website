@@ -37,7 +37,7 @@ export default function ProjectsGrid({ projects }: { projects: GridProject[] }) 
                   {p.status && <span className="status t-small" data-status={p.status}>{p.status}</span>}
                   {p.period && <span className="t-small t-muted nums">{p.period}</span>}
                 </p>
-                <h2 className="t-h2 !text-[clamp(20px,1.7vw,26px)] max-sm:!text-[18px]"><Link href={`/research/${p.slug}`}>{p.title}</Link></h2>
+                <h2 className="t-h2 !text-[clamp(20px,1.7vw,26px)] max-sm:!text-[16.5px]"><Link href={`/research/${p.slug}`}>{p.title}</Link></h2>
                 {p.summary && <p className="line-clamp-3 text-[length:var(--t-desc)] leading-[1.6] text-[var(--ink-2)]">{p.summary}</p>}
                 <p className="t-small t-muted mt-auto pt-2">
                   {p.publications > 0 ? `${p.publications} related ${p.publications === 1 ? "publication" : "publications"}` : "Open the project"}

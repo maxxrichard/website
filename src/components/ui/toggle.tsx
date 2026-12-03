@@ -15,7 +15,7 @@ const toggleVariants = cva(
           "border border-line-strong bg-transparent",
       },
       size: {
-        default: "h-11 min-w-11 px-4.5 max-sm:h-10 max-sm:px-3.5 max-sm:text-sm",
+        default: "h-11 min-w-11 px-4.5 max-sm:h-9 max-sm:px-3 max-sm:text-[13px]",
         sm: "h-8 min-w-8 px-1.5",
         lg: "h-10 min-w-10 px-2.5",
       },

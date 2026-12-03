@@ -29,14 +29,25 @@ export async function seedDatabase(db: Db): Promise<void> {
     heroSubtitle: "Senior Researcher (AI) | DFKI\n(German Research Center for Artificial Intelligence)",
     heroTagline: "Physicist turned into Computer Scientist",
     heroText: "Dedicated to advancing the field of artificial intelligence through innovative research and academic contributions.",
-    aboutMarkdown: `I am a Senior Researcher at the German Research Center for Artificial Intelligence (DFKI), where I work on **pre-training foundation models** and on **anomaly detection** in longitudinal data. I hold a PhD in Computer Science from Saarland University and an MSc in Physics from the University of Bonn, and have more than seven years of research experience, with first-author papers at ICML, NeurIPS, AAAI and IJCAI.
+    aboutMarkdown: `I pre-train **foundation models** and build **anomaly detection** methods for longitudinal data, and apply them to **protein folding**, **neurodegenerative disease** and **anti-doping**.
 
-My work connects machine learning with questions in the life sciences and in sport: how proteins **fold and misfold**, how **neurodegenerative diseases** such as Alzheimer's can be detected early, and how **doping** can be uncovered from athletes' biological profiles. I lead the BMFTR-funded **PathFold** project together with Saarland University and the German Center for Neurodegenerative Diseases (DZNE).`,
-    aboutPageMarkdown: `I am a Senior Researcher at the German Research Center for Artificial Intelligence (DFKI) in Saarbrücken, working on large language model pre-training. I hold a PhD in Computer Science (Dr.-Ing.) from Saarland University and an MSc in Physics from the University of Bonn. Before turning to computer science I worked in experimental particle physics at CERN, in the ATLAS Collaboration.
+- **Position** Senior Researcher (AI) at the German Research Center for Artificial Intelligence (DFKI)
+- **Education** PhD in Computer Science, Saarland University, and MSc in Physics, University of Bonn
+- **Research** More than seven years of experience, with first-author papers at ICML, NeurIPS, AAAI and IJCAI
+- **Funding** Principal applicant and lead of the BMFTR-funded PathFold project, with Saarland University and DZNE`,
+    aboutPageMarkdown: `## Background
+
+I am a Senior Researcher at the German Research Center for Artificial Intelligence (DFKI) in Saarbrücken, working on large language model pre-training. I hold a PhD in Computer Science (Dr.-Ing.) from Saarland University and an MSc in Physics from the University of Bonn. Before turning to computer science I worked in experimental particle physics at CERN, in the ATLAS Collaboration.
+
+## Methods
 
 My research is about **foundation models** and how they are built: data pipelines, tokenisation, **pre-training** curricula, and making models small enough to run on constrained hardware. I pre-trained and released **MedLLM**, an open medical language model at the sub-billion-parameter scale, and designed **STT-LLM**, a structural-temporal tokenizer that adapts language models to longitudinal clinical profiles (ICML 2026). A second thread is **anomaly detection** in time series and longitudinal data, the subject of my doctoral thesis.
 
+## Applications
+
 I apply these methods where the data are hard and the stakes are real. In **anti-doping**, I built detection methods and the CASPIAN decision-support platform with the World Anti-Doping Agency, used at the Paris 2024 Olympic Games. In **healthcare**, I work on the early detection of **Alzheimer's disease** from longitudinal multimodal data. With **PathFold**, a BMFTR-funded project I lead with Saarland University and DZNE, I study how proteins **fold and misfold** over time.
+
+## Publications and teaching
 
 I have first-author papers at ICML, NeurIPS, AAAI and IJCAI. At Saarland University I taught graduate courses on data science, AI in companies and building LLMs, and supervised more than 40 projects and theses.`,
     aboutPageImage: "/images/site/about-talk.jpg",
@@ -169,7 +180,7 @@ I have first-author papers at ICML, NeurIPS, AAAI and IJCAI. At Saarland Univers
 
   /* News (home page) ------------------------------------------------------ */
   await db.insert(schema.news).values([
-    { date: "2026-12-03", category: "Award", title: "Received BMFTR Postdoc Grant for PathFold project, \u20ac0.6 Mio.", url: "https://pathfold.de/", bodyMarkdown: "", createdAt: now, updatedAt: now },
+    { date: "2026-10-01", category: "Award", title: "Received BMFTR Postdoc Grant for PathFold project, \u20ac0.7 Mio.", url: "https://pathfold.de/", bodyMarkdown: "", createdAt: now, updatedAt: now },
     { date: "2026-06-05", category: "Publication", title: "Two papers (Main Track, Workshop) accepted at ICML 2026, Seoul.", bodyMarkdown: "", createdAt: now, updatedAt: now },
     { date: "2026-03-04", category: "Publication", title: "Paper accepted at Nature Scientific Reports.", bodyMarkdown: "", createdAt: now, updatedAt: now },
     { date: "2026-01-26", category: "Award", title: "Best Paper Award at AIAA workshop, AAAI 2026, Singapore.", bodyMarkdown: "", createdAt: now, updatedAt: now },

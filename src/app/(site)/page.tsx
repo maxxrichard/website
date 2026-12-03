@@ -57,7 +57,7 @@ export default async function HomePage() {
           {latest && (
             <div className="fact-card enter-late">
               <p className="t-label t-muted flex items-center gap-2"><span className="dot" aria-hidden="true" />Latest news · <time dateTime={latest.date} className="nums">{formatDateDots(latest.date)}</time></p>
-              <p className="mt-1.5 line-clamp-3 text-[15px] leading-[1.4] font-medium">
+              <p className="mt-1.5 line-clamp-3 text-[15px] leading-[1.4] font-medium max-sm:text-[13px]">
                 {latest.url ? <a className="link-quiet" href={latest.url} target="_blank" rel="noreferrer">{latest.title}</a> : <Link className="link-quiet" href="/news">{latest.title}</Link>}
               </p>
             </div>
@@ -79,7 +79,7 @@ export default async function HomePage() {
         <div className="wrap grid12 items-center gap-y-12">
           <div className="col-span-12 min-w-0 lg:col-span-6" data-reveal>
             <h2 id="about-h" className="t-h2">About me</h2>
-            <div className="prose prose--lead mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.aboutMarkdown) }} />
+            <div className="about-intro mt-7" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.aboutMarkdown) }} />
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild><Link href="/about">More about me <Arrow /></Link></Button>
               {profile.cvUrl && <Button asChild variant="secondary"><a href={profile.cvUrl} target="_blank" rel="noreferrer">Curriculum vitae</a></Button>}

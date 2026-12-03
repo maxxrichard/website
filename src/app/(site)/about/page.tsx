@@ -11,18 +11,30 @@ export const metadata = { title: "About", description: "About Maxx Richard Rahma
 
 export default async function AboutPage() {
   const [profile, edu, exp, reviewing, areas] = await Promise.all([getProfile(), getEducation(), getExperience(), getReviewing(), getResearchAreas()]);
+  // The band opens with the one-sentence statement from the home page; the longer text reads in columns below it.
+  const statement = (profile?.aboutMarkdown ?? "").split(/\n\s*\n/)[0] ?? "";
+  const more = (profile?.aboutPageMarkdown ?? "").trim();
+  const lead = more ? statement : (profile?.aboutMarkdown ?? "");
   const venues = new Set(reviewing.map((r) => r.venue)).size;
   const years = new Set(reviewing.map((r) => r.year)).size;
   return (
     <>
       <PageBand title="About me"
         aside={profile?.aboutPageImage ? <Picture className="frame aspect-[4/3]" src={profile.aboutPageImage} alt={`${profile.fullName} giving a talk`} width={640} height={480} eager /> : undefined}>
-        <div className="prose prose--lead mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile?.aboutPageMarkdown ?? profile?.aboutMarkdown) }} />
+        <div className="about-intro mt-7" dangerouslySetInnerHTML={{ __html: renderMarkdown(lead) }} />
         {profile?.cvUrl && <div className="mt-8"><Button asChild><a href={profile.cvUrl} target="_blank" rel="noreferrer">Curriculum vitae</a></Button></div>}
       </PageBand>
 
+      {more && (
+        <section className="section" aria-label="Background, methods and applications">
+          <div className="wrap">
+            <div className="bio-columns" data-reveal dangerouslySetInnerHTML={{ __html: renderMarkdown(more, { headingOffset: 0 }) }} />
+          </div>
+        </section>
+      )}
+
       {areas.length > 0 && (
-        <section className="section" aria-labelledby="dir-h">
+        <section className="section section--surface" aria-labelledby="dir-h">
           <div className="wrap">
             <h2 id="dir-h" className="t-h2" style={{ marginBottom: "var(--head-gap)" }} data-reveal>Research directions</h2>
             <Directions areas={areas} />
@@ -31,14 +43,14 @@ export default async function AboutPage() {
       )}
 
       {exp.length > 0 && (
-        <section className="section section--surface" aria-labelledby="exp-h">
+        <section className="section" aria-labelledby="exp-h">
           <div className="wrap grid12">
             <h2 id="exp-h" className="t-h2 split-head" data-reveal>Experience</h2>
             <ol className="split-body timeline">
               {exp.map((x) => (
                 <li className="timeline-item" key={x.id} data-reveal>
                   <p className="t-small t-gold nums font-medium">{yearRange(x.startDate, x.endDate)}</p>
-                  <h3 className="t-h3 mt-1 !text-[clamp(19px,1.45vw,23px)] max-sm:!text-[16.5px]">{x.role}</h3>
+                  <h3 className="t-h3 mt-1 !text-[clamp(19px,1.45vw,23px)] max-sm:!text-[15px]">{x.role}</h3>
                   <p className="mt-1.5">{x.organizationUrl ? <a className="link" href={x.organizationUrl} target="_blank" rel="noreferrer">{x.organization}</a> : x.organization}{x.location ? `, ${x.location}` : ""}</p>
                   {x.description && <p className="t-muted mt-2 max-w-[64ch] text-[length:var(--t-desc)]">{x.description}</p>}
                 </li>
@@ -49,14 +61,14 @@ export default async function AboutPage() {
       )}
 
       {edu.length > 0 && (
-        <section className="section" aria-labelledby="edu-h">
+        <section className="section section--surface" aria-labelledby="edu-h">
           <div className="wrap grid12">
             <h2 id="edu-h" className="t-h2 split-head" data-reveal>Education</h2>
             <ol className="split-body timeline">
               {edu.map((e) => (
                 <li className="timeline-item" key={e.id} data-reveal>
                   <p className="t-small t-gold nums font-medium">{yearRange(e.startYear, e.endYear)}</p>
-                  <h3 className="t-h3 mt-1 !text-[clamp(19px,1.45vw,23px)] max-sm:!text-[16.5px]">{e.degree}</h3>
+                  <h3 className="t-h3 mt-1 !text-[clamp(19px,1.45vw,23px)] max-sm:!text-[15px]">{e.degree}</h3>
                   <p className="mt-1.5">{e.institution}{e.location ? `, ${e.location}` : ""}</p>
                   {e.thesis && (
                     <p className="t-muted mt-2 max-w-[64ch] text-[length:var(--t-desc)]">
@@ -74,7 +86,7 @@ export default async function AboutPage() {
       )}
 
       {reviewing.length > 0 && (
-        <section className="section section--surface" id="reviewing" aria-labelledby="rev-h">
+        <section className="section" id="reviewing" aria-labelledby="rev-h">
           <div className="wrap grid12">
             <div className="split-head" data-reveal>
               <h2 id="rev-h" className="t-h2">Reviewing</h2>
