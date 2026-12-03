@@ -193,7 +193,8 @@ export const resources: Record<string, ResourceDef> = {
     fields: [
       { name: "title", label: "Title", type: "text", required: true, list: true },
       { name: "description", label: "Description", type: "textarea", required: true },
-      { name: "kind", label: "Group", type: "select", required: true, options: ["method", "domain"], default: "method", width: "half", list: true, help: "method = a computer-science topic (Methods column); domain = where it is applied (Domains column)." },
+      { name: "highlights", label: "Selected work (one item per line)", type: "textarea", help: "Shown as a short list under the description." },
+      { name: "kind", label: "Group", type: "select", required: true, options: ["method", "domain"], default: "method", width: "half", list: true, help: "method = a computer-science topic (Methods row); domain = where it is applied (Applications row)." },
       { name: "url", label: "Link (optional)", type: "text", width: "half", placeholder: "/research/pathfold", help: "Makes the entry a link, for example to a project page." },
       { name: "icon", label: "Graphic beside the description", type: "select", options: ["flask", "pulse", "analytics", "chat", "medkit", "fitness", "network", "sparkles", "book", "school", "news"], default: "flask", width: "half" },
       { name: "sortOrder", label: "Sort order", type: "number", default: 0, width: "half" },

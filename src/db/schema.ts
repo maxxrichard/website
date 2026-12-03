@@ -82,6 +82,7 @@ export const researchAreas = sqliteTable("research_areas", {
   sortOrder: integer("sort_order").notNull().default(0),
   kind: text("kind").notNull().default("method"), // "method" (a computer-science topic) or "domain" (where it is applied)
   url: text("url"), // optional link, e.g. /research/pathfold
+  highlights: text("highlights"), // selected work, one item per line
 });
 
 export const projects = sqliteTable("projects", {

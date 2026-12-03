@@ -46,7 +46,7 @@ export async function seedDatabase(db: Db): Promise<void> {
     addressLine2: "66123 Saarbrücken, Germany",
     cvUrl: null, // e.g. /files/cv/Maxx_Richard_Rahman_CV.pdf
     mapEmbedUrl: "https://www.google.com/maps?q=DFKI%20Campus%20D3%202%2066123%20Saarbr%C3%BCcken&output=embed",
-    researchIntro: "My research projects span a diverse range of fields, including **healthcare, sports,** and **quantum computing**, underpinned by cutting-edge advancements in **NLP** and **anomaly detection**.",
+    researchIntro: "My research projects apply **machine learning** and **foundation models** to **protein folding**, **healthcare** and **anti-doping**, with a focus on longitudinal data and **anomaly detection**.",
     teachingIntro: "I am currently working as a Teaching Assistant (Lead) under the supervision of Prof. Dr. Wolfgang Maaß at **Saarland University, Germany**. In this role, I am primarily responsible for coordinating all teaching activities, including lecture preparation, thesis supervision, and the management of course materials and assessments.",
     mediaIntro: "Our research and project outcomes have gained significant attention in the media, showcasing the societal and scientific relevance of our work. From advancements in anti-doping technologies to innovative AI applications in healthcare and sports, numerous media outlets have featured our contributions.",
     blogIntro: "Welcome to my blog, where I explore the intersection of AI, data science, and interdisciplinary research. Here, you'll find insights on machine learning, NLP, anomaly detection, and real-world applications of AI in sports, healthcare, and beyond. I also share updates on my latest research, conference presentations, and perspectives on emerging trends in AI.",
@@ -70,21 +70,23 @@ export async function seedDatabase(db: Db): Promise<void> {
     { degree: "PhD in Computer Science", institution: "Saarland University", location: "Germany", startYear: "2021", endYear: "2025", sortOrder: 1,
       thesis: "Anomaly Detection in Longitudinal Clinical Profile", thesisUrl: "https://publikationen.sulb.uni-saarland.de/handle/20.500.11880/40959?locale=en", description: "Specialisation: machine learning, time-series modelling, statistical learning, foundation models and explainable AI." },
     { degree: "MSc. in Physics (Hons)", institution: "University of Bonn", location: "Germany", startYear: "2017", endYear: "2020", sortOrder: 2,
-      thesis: "Background estimation in the search for single production of vector-like quarks decaying into Wb in pp collisions using a data-driven method at √s = 13 TeV with the ATLAS detector", thesisUrl: "https://arxiv.org/abs/2106.03961", codeUrl: "https://github.com/maxxrichard/master_thesis", description: "Specialisation: statistical modelling and inference, data-driven estimation, algorithms and high-throughput data processing." },
+      thesis: "Background estimation in the search for single production of vector-like quarks decaying into Wb in pp collisions using a data-driven method at √s = 13 TeV with the ATLAS detector", thesisUrl: "https://arxiv.org/abs/2106.03961", codeUrl: null, description: "Specialisation: statistical modelling and inference, data-driven estimation, algorithms and high-throughput data processing." },
     { degree: "BSc. in Physics (Hons)", institution: "University of Delhi", location: "India", startYear: "2014", endYear: "2017", sortOrder: 3 },
   ]);
 
   /* Experience ----------------------------------------------------------- */
   await db.insert(schema.experience).values([
     { role: "Senior Researcher (AI)", organization: "German Research Center for Artificial Intelligence (DFKI)", organizationUrl: "https://www.dfki.de", location: "Germany", startDate: "2026", endDate: null, sortOrder: 1,
-      description: "LLM pre-training. Pre-trained and released MedLLM, an open medical language model; principal applicant and lead of the BMFTR-funded PathFold project." },
-    { role: "Researcher (AI)", organization: "German Research Center for Artificial Intelligence (DFKI)", organizationUrl: "https://www.dfki.de", location: "Germany", startDate: "2021", endDate: "2025", sortOrder: 2,
+      description: "LLM pre-training. Pre-trained and released MedLLM, an open medical language model, and lead SciAgent, an agentic AI platform for scientific data." },
+    { role: "Postdoctoral Researcher", organization: "Saarland University", organizationUrl: "https://www.uni-saarland.de", location: "Germany", startDate: "2026", endDate: null, sortOrder: 2,
+      description: "Principal applicant and lead of PathFold, a BMFTR-funded project (€0.7 Mio., 2026 to 2029) with DFKI and DZNE on how proteins fold and misfold over time." },
+    { role: "Researcher (AI)", organization: "German Research Center for Artificial Intelligence (DFKI)", organizationUrl: "https://www.dfki.de", location: "Germany", startDate: "2021", endDate: "2025", sortOrder: 3,
       description: "Machine learning for anti-doping and clinical time series: the CASPIAN decision-support platform with the World Anti-Doping Agency, used at the Paris 2024 Olympic Games, the SACNN model and the STT-LLM tokenizer." },
-    { role: "Teaching Assistant", organization: "Saarland University", organizationUrl: "https://iss.uni-saarland.de", location: "Germany", startDate: "2020", endDate: "2025", sortOrder: 3,
+    { role: "Teaching Assistant", organization: "Saarland University", organizationUrl: "https://iss.uni-saarland.de", location: "Germany", startDate: "2020", endDate: "2025", sortOrder: 4,
       description: "Graduate courses on Data Science and AI in Companies, a seminar on Building LLMs, and supervision of more than 40 projects and theses." },
-    { role: "Research Scientist", organization: "CERN", organizationUrl: "https://home.cern", location: "Switzerland", startDate: "2019", endDate: "2020", sortOrder: 4,
+    { role: "Research Scientist", organization: "CERN", organizationUrl: "https://home.cern", location: "Switzerland", startDate: "2019", endDate: "2020", sortOrder: 5,
       description: "ATLAS Collaboration. C++ and Python data-processing pipelines and data-driven background estimation for the vector-like-quark search." },
-    { role: "Data Scientist", organization: "ICEF GmbH", organizationUrl: null, location: "Germany", startDate: "2018", endDate: "2020", sortOrder: 5,
+    { role: "Data Scientist", organization: "ICEF GmbH", organizationUrl: null, location: "Germany", startDate: "2018", endDate: "2020", sortOrder: 6,
       description: "Demand-forecasting and recommendation models for an international education platform." },
   ]);
 
@@ -98,14 +100,14 @@ export async function seedDatabase(db: Db): Promise<void> {
   ]);
 
   await db.insert(schema.researchAreas).values([
-    { kind: "method", title: "Machine Learning", description: "Statistical learning, time-series modelling and explainable AI.", icon: "analytics", url: null, sortOrder: 1 },
-    { kind: "method", title: "Foundation Models", description: "Large language models and protein language models, from architecture to evaluation.", icon: "sparkles", url: null, sortOrder: 2 },
-    { kind: "method", title: "Agentic Framework", description: "Language-model agents that reason, call tools and verify their results.", icon: "network", url: null, sortOrder: 3 },
-    { kind: "method", title: "LLM Pre-training", description: "Data pipelines, tokenisation and curriculum-scheduled pre-training at scale.", icon: "book", url: null, sortOrder: 4 },
-    { kind: "method", title: "Anomaly Detection", description: "Finding anomalies in longitudinal and structural-temporal data.", icon: "pulse", url: null, sortOrder: 5 },
-    { kind: "domain", title: "Protein Folding", description: "How proteins fold and misfold over time, predicted from their sequence.", icon: "flask", url: "/research/pathfold", sortOrder: 6 },
-    { kind: "domain", title: "Healthcare", description: "Medical language models and the early detection of neurodegenerative diseases such as Alzheimer's, from longitudinal clinical data.", icon: "medkit", url: "/research/health-ai", sortOrder: 7 },
-    { kind: "domain", title: "Sports Doping", description: "Detecting doping and sample swapping with the World Anti-Doping Agency.", icon: "fitness", url: "/research/3s-project", sortOrder: 8 },
+    { kind: "method", title: "Machine Learning", description: "Statistical learning, time-series modelling and explainable AI, built for real, irregular data rather than for benchmarks.", highlights: "SACNN, a self-attention CNN over 50,450 longitudinal profiles (IJCAI 2024)\nDiGAN, latent diffusion with an attention CNN for early Alzheimer's detection (AAAI 2026)\nQuantisation and distillation for deployment on constrained hardware", icon: "analytics", url: null, sortOrder: 1 },
+    { kind: "method", title: "Foundation Models", description: "Large language models and protein language models, from data and architecture to evaluation.", highlights: "MedLLM, an open 0.1B-parameter medical language model, released on Hugging Face\nSTT-LLM, a structural-temporal tokenizer for Mistral and LLaMA (ICML 2026)\nProtein language models (ESM-2) for folding and design", icon: "sparkles", url: null, sortOrder: 2 },
+    { kind: "method", title: "Agentic Framework", description: "Language-model agents that reason, call tools and verify their results, built for scientific workflows.", highlights: "AgentPLM, reasoning-augmented decoding with tool calls over ESM-2 (ICML 2026 workshop)\nSciAgent, an agent platform on LangGraph and MCP, used by 25 scientists", icon: "network", url: null, sortOrder: 3 },
+    { kind: "method", title: "LLM Pre-training", description: "Pre-training end to end: data pipelines, tokenisation and curriculum-scheduled training at scale.", highlights: "Web-scale data pipeline with filtering and deduplication, and a 32k-vocabulary tokenizer\nCurriculum-scheduled pre-training on about 29.5 billion tokens\nSupervised fine-tuning and preference optimisation (SFT, DPO)", icon: "book", url: null, sortOrder: 4 },
+    { kind: "method", title: "Anomaly Detection", description: "Finding rare, meaningful deviations in longitudinal and structural-temporal data. The subject of my doctoral thesis.", highlights: "Doctoral thesis: Anomaly Detection in Longitudinal Clinical Profile\nMore than 50% sensitivity at 99% specificity on real anti-doping time series\nCASPIAN decision-support platform, used at the Paris 2024 Olympic Games", icon: "pulse", url: null, sortOrder: 5 },
+    { kind: "domain", title: "Protein Folding", description: "How amyloid-forming proteins fold and misfold over time, predicted from their amino-acid sequence.", highlights: "PathFold, a BMFTR-funded project (2026 to 2029) with Saarland University and DZNE\nAmyloid-beta, tau and alpha-synuclein\nFolding pathways over time, beyond static end states", icon: "flask", url: "/research/pathfold", sortOrder: 6 },
+    { kind: "domain", title: "Healthcare", description: "Medical language models and the early detection of neurodegenerative diseases such as Alzheimer's, from longitudinal clinical data.", highlights: "Health-AI: early Alzheimer's detection from longitudinal multimodal data, with DZNE\nMedLLM for grounded medical question answering\nLongMoE, a mixture of experts over more than 100,000 multimodal profiles", icon: "medkit", url: "/research/health-ai", sortOrder: 7 },
+    { kind: "domain", title: "Sports Doping", description: "Detecting doping and sample swapping from the Athlete Biological Passport, with the World Anti-Doping Agency.", highlights: "CASPIAN: more than 60,000 athlete profiles screened at the Paris 2024 Olympic Games\nEPOPredict and MARVIN: detection of rhEPO misuse and identical steroid profiles\nWith WADA, the German Sport University Cologne and the University of Copenhagen", icon: "fitness", url: "/research/3s-project", sortOrder: 8 },
   ]);
 
   /* Research projects (order and text as on the website) ------------------ */
