@@ -1,37 +1,54 @@
 import { getProfile, getTeaching } from "@/lib/queries";
 import { renderMarkdown } from "@/lib/markdown";
+import PageBand from "@/components/PageBand";
+import Picture from "@/components/Picture";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export const metadata = { title: "Teaching", description: "Courses and seminars taught by Maxx Richard Rahman.", alternates: { canonical: "/teaching" } };
 
 export default async function TeachingPage() {
   const [profile, items] = await Promise.all([getProfile(), getTeaching()]);
+  const termsOf = (t: (typeof items)[number]) => (t.terms ?? t.term ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const allTerms = new Set(items.flatMap(termsOf));
+  const stats = [
+    { label: items.length === 1 ? "Course" : "Courses and seminars", value: items.length },
+    { label: "Terms taught", value: allTerms.size },
+  ].filter((s) => s.value > 0);
   return (
-    <section className="container teaching-wrap">
-      <div data-reveal>
-        <p className="eyebrow" style={{ textAlign: "center" }}>Courses &amp; seminars</p>
-        <h1 className="h-xl" style={{ marginTop: 10 }}>Teaching</h1>
-        {profile?.teachingIntro && <div className="intro serif" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.teachingIntro) }} />}
-      </div>
-      <div className="teaching-grid">
-        {items.map((t, i) => {
-          const terms = (t.terms ?? t.term).split(",").map((s) => s.trim()).filter(Boolean);
-          return (
-            <article className="course" key={t.id} data-reveal style={{ ["--i" as string]: i % 3 }}>
-              {t.image && (
-                <div className="course-img">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={t.image} alt={t.course} loading="lazy" />
+    <>
+      <PageBand title="Teaching" stats={stats}>
+        {profile?.teachingIntro && <div className="prose prose--lead mt-6" dangerouslySetInnerHTML={{ __html: renderMarkdown(profile.teachingIntro) }} />}
+      </PageBand>
+      <section className="section section--surface">
+        <div className="wrap">
+          <div className="card-grid">
+            {items.map((t) => {
+              const terms = termsOf(t);
+              return (
+                <div key={t.id} data-reveal>
+                  <Card className="lift h-full bg-background">
+                    {t.image && <Picture className="aspect-[4/3] overflow-hidden bg-surface-2" imgClassName="lift-img size-full object-cover" src={t.image} alt="" width={420} height={315} />}
+                    <CardHeader>
+                      <CardTitle><h2>{t.url ? <a className="link-quiet" href={t.url} target="_blank" rel="noreferrer">{t.course}</a> : t.course}</h2></CardTitle>
+                      {(t.role || t.institution) && <p className="t-small t-muted">{[t.role, t.institution].filter(Boolean).join(" · ")}</p>}
+                    </CardHeader>
+                    <CardContent className="flex flex-1 flex-col gap-5">
+                      {t.description && <p className="text-[length:var(--t-desc)] leading-[1.6]">{t.description}</p>}
+                      {terms.length > 0 && (
+                        <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="Terms taught">
+                          {terms.map((term) => <li key={term}><Badge variant="outline" className="nums">{term}</Badge></li>)}
+                        </ul>
+                      )}
+                    </CardContent>
+                  </Card>
                 </div>
-              )}
-              <div className="course-body">
-                <h2 className="course-title">{t.url ? <a className="link-u" href={t.url} target="_blank" rel="noreferrer">{t.course}</a> : t.course}</h2>
-                {t.description && <p className="course-text">{t.description}</p>}
-                <div className="course-terms">{terms.map((term) => <span className="pill static" key={term}>{term}</span>)}</div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
+              );
+            })}
+          </div>
+          {items.length === 0 && <p className="t-muted">No courses have been listed yet.</p>}
+        </div>
+      </section>
+    </>
   );
 }

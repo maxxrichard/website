@@ -3,7 +3,7 @@ import { db, schema, ensureReady } from "@/db";
 
 const {
   profile, socialLinks, education, experience, researchAreas, projects,
-  publications, news, blogPosts, press, teaching, messages,
+  publications, news, blogPosts, press, teaching, messages, reviewing,
 } = schema;
 
 export async function getProfile() {
@@ -97,4 +97,16 @@ export async function getCounts() {
     press: pressRows.length, messages: msgs.length, unreadMessages: msgs.filter((m) => !m.read).length,
     teaching: teach.length,
   };
+}
+
+export async function getReviewing() {
+  await ensureReady();
+  return db.select().from(reviewing).orderBy(desc(reviewing.year), asc(reviewing.sortOrder), asc(reviewing.id));
+}
+
+export async function getPublicationsByProject(slug: string) {
+  await ensureReady();
+  return db.select().from(publications)
+    .where(and(eq(publications.projectSlug, slug), eq(publications.published, true)))
+    .orderBy(desc(publications.year), asc(publications.sortOrder), asc(publications.id));
 }

@@ -80,6 +80,9 @@ export const researchAreas = sqliteTable("research_areas", {
   description: text("description").notNull(),
   icon: text("icon").notNull().default("flask"), // key of an icon in the icon map
   sortOrder: integer("sort_order").notNull().default(0),
+  kind: text("kind").notNull().default("method"), // "method" (a computer-science topic) or "domain" (where it is applied)
+  url: text("url"), // optional link, e.g. /research/pathfold
+  highlights: text("highlights"), // selected work, one item per line
 });
 
 export const projects = sqliteTable("projects", {
@@ -129,6 +132,7 @@ export const publications = sqliteTable("publications", {
   sortOrder: integer("sort_order").notNull().default(0),
   createdAt: text("created_at"),
   updatedAt: text("updated_at"),
+  projectSlug: text("project_slug"), // slug of the research project this publication belongs to
 });
 
 export const news = sqliteTable("news", {
@@ -187,6 +191,16 @@ export const teaching = sqliteTable("teaching", {
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
+/** Peer-review and other academic service, one row per venue and year. */
+export const reviewing = sqliteTable("reviewing", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  year: integer("year").notNull(),
+  venue: text("venue").notNull(), // e.g. "ICML" or "Data & Knowledge Engineering Journal"
+  role: text("role").notNull().default("Reviewer"),
+  url: text("url"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
 export const messages = sqliteTable("messages", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   fullName: text("full_name").notNull(),
@@ -208,3 +222,4 @@ export type BlogPost = typeof blogPosts.$inferSelect;
 export type PressItem = typeof press.$inferSelect;
 export type Teaching = typeof teaching.$inferSelect;
 export type Message = typeof messages.$inferSelect;
+export type Reviewing = typeof reviewing.$inferSelect;

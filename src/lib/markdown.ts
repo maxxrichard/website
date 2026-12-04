@@ -2,10 +2,15 @@ import { marked } from "marked";
 
 marked.setOptions({ gfm: true, breaks: false });
 
-/** Render trusted (admin-authored) markdown to HTML. */
-export function renderMarkdown(md: string | null | undefined): string {
+/**
+ * Render trusted (admin-authored) markdown to HTML. Headings are shifted down one level by
+ * default (# becomes h2), because every page that embeds markdown already has its own h1.
+ */
+export function renderMarkdown(md: string | null | undefined, opts: { headingOffset?: number } = {}): string {
   if (!md) return "";
-  return marked.parse(md) as string;
+  const offset = opts.headingOffset ?? 1;
+  if (!offset) return marked.parse(md) as string;
+  return marked.parse(md, { walkTokens: (t) => { if (t.type === "heading") t.depth = Math.min(6, t.depth + offset); } }) as string;
 }
 
 /** Turn **Name** author markup into <b>Name</b> and escape everything else. */

@@ -1,14 +1,18 @@
 import type { SocialLink } from "@/db/schema";
 import { socialIcons } from "./Icons";
 
-export default function SocialIcons({ socials, className = "icon-row" }: { socials: SocialLink[]; className?: string }) {
+export default function SocialIcons({ socials, className = "" }: { socials: SocialLink[]; className?: string }) {
   if (!socials.length) return null;
   return (
-    <div className={className}>
+    <ul className={`social ${className}`} aria-label="Profiles">
       {socials.map((s) => {
         const Icon = socialIcons[s.platform.toLowerCase()] ?? socialIcons.link;
-        return <a key={s.id} href={s.url} target="_blank" rel="noreferrer" title={s.label} aria-label={s.label}><Icon /></a>;
+        return (
+          <li key={s.id}>
+            <a href={s.url} target="_blank" rel="noreferrer" title={s.label} aria-label={s.label}><Icon aria-hidden="true" /></a>
+          </li>
+        );
       })}
-    </div>
+    </ul>
   );
 }
