@@ -26,7 +26,7 @@ export default function Header({ logo, name }: { logo: string | null; name: stri
     <header className="site-header dark !bg-transparent data-[scrolled=true]:!bg-[rgba(10,10,10,.86)]" data-scrolled={scrolled}>
       <div className="wrap">
         <a className="skip-link" href="#content">Skip to content</a>
-        <Link href="/" className="brand" aria-label={`${name}, home`}>
+        <Link href="/" prefetch className="brand" aria-label={`${name}, home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {logo && <img src={logo} alt="" width={46} height={38} />}
           <span className="brand-name">{name}</span>
@@ -39,7 +39,7 @@ export default function Header({ logo, name }: { logo: string | null; name: stri
               return (
                 <NavigationMenuItem key={item.href}>
                   <NavigationMenuLink asChild active={active}>
-                    <Link href={item.href} aria-current={active ? "page" : undefined}>{item.label}</Link>
+                    <Link href={item.href} prefetch aria-current={active ? "page" : undefined}>{item.label}</Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               );
@@ -49,7 +49,7 @@ export default function Header({ logo, name }: { logo: string | null; name: stri
 
         <div className="nav-actions">
           <Button asChild className="hidden sm:inline-flex">
-            <Link href="/contact" aria-current={isActive(pathname, "/contact") ? "page" : undefined}>Contact <Arrow /></Link>
+            <Link href="/contact" prefetch aria-current={isActive(pathname, "/contact") ? "page" : undefined}>Contact <Arrow /></Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -67,7 +67,7 @@ export default function Header({ logo, name }: { logo: string | null; name: stri
                   const active = isActive(pathname, item.href);
                   return (
                     <SheetClose asChild key={item.href}>
-                      <Link href={item.href} aria-current={active ? "page" : undefined} className="arrow-row">
+                      <Link href={item.href} prefetch aria-current={active ? "page" : undefined} className="arrow-row">
                         {item.label}
                         <Arrow className="size-5 text-muted-foreground" />
                       </Link>
