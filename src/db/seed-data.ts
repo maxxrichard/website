@@ -93,9 +93,10 @@ export async function seedDatabase(db: Db): Promise<void> {
   /* Research areas (used for SEO keywords / optional section) ------------ */
   /* Reviewing ---------------------------------------------------------- */
   await db.insert(schema.reviewing).values([
-    { year: 2026, venue: "ICML", sortOrder: 1 }, { year: 2026, venue: "NeurIPS", sortOrder: 2 }, { year: 2026, venue: "ICLR", sortOrder: 3 }, { year: 2026, venue: "AAAI", sortOrder: 4 }, { year: 2026, venue: "IJCAI", sortOrder: 5 },
-    { year: 2025, venue: "ICML", sortOrder: 1 }, { year: 2025, venue: "NeurIPS", sortOrder: 2 }, { year: 2025, venue: "AAAI", sortOrder: 3 }, { year: 2025, venue: "IJCAI", sortOrder: 4 }, { year: 2025, venue: "Data & Knowledge Engineering Journal", sortOrder: 5 },
-    { year: 2024, venue: "AAAI", sortOrder: 1 }, { year: 2024, venue: "IJCAI", sortOrder: 2 }, { year: 2024, venue: "Data & Knowledge Engineering Journal", sortOrder: 3 },
+    { year: 2027, venue: "ICLR", sortOrder: 1 }, { year: 2027, venue: "AAAI", sortOrder: 2 }, { year: 2027, venue: "Data & Knowledge Engineering", sortOrder: 3 },
+    { year: 2026, venue: "ICML", sortOrder: 1 }, { year: 2026, venue: "NeurIPS", sortOrder: 2 }, { year: 2026, venue: "IJCAI", sortOrder: 3 },
+    { year: 2025, venue: "AAAI", sortOrder: 1 }, { year: 2025, venue: "Data & Knowledge Engineering", sortOrder: 2 },
+    { year: 2024, venue: "IJCAI", sortOrder: 1 }, { year: 2024, venue: "Data & Knowledge Engineering", sortOrder: 2 },
     { year: 2023, venue: "IEEE ICDH", sortOrder: 1 },
   ]);
 

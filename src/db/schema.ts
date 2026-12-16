@@ -195,7 +195,7 @@ export const teaching = sqliteTable("teaching", {
 export const reviewing = sqliteTable("reviewing", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   year: integer("year").notNull(),
-  venue: text("venue").notNull(), // e.g. "ICML" or "Data & Knowledge Engineering Journal"
+  venue: text("venue").notNull(), // e.g. "ICML" or "Data & Knowledge Engineering"
   role: text("role").notNull().default("Reviewer"),
   url: text("url"),
   sortOrder: integer("sort_order").notNull().default(0),
