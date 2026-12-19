@@ -143,6 +143,7 @@ export const news = sqliteTable("news", {
   category: text("category").notNull().default("News"), // News | Award | Talk | Publication | Media
   url: text("url"),
   published: integer("published", { mode: "boolean" }).notNull().default(true),
+  pinned: integer("pinned", { mode: "boolean" }).notNull().default(false), // shown in the landing-page "Latest news" box
   createdAt: text("created_at"),
   updatedAt: text("updated_at"),
 });
