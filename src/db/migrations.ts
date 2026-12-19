@@ -240,5 +240,14 @@ export const migrations: Migration[] = [
       "-- Reviewing record replaced with the list supplied by the site owner.\nDELETE FROM `reviewing`;",
       "INSERT INTO `reviewing` (`year`, `venue`, `role`, `sort_order`) VALUES\n  (2027, 'ICLR', 'Reviewer', 1), (2027, 'AAAI', 'Reviewer', 2), (2027, 'Data & Knowledge Engineering', 'Reviewer', 3),\n  (2026, 'ICML', 'Reviewer', 1), (2026, 'NeurIPS', 'Reviewer', 2), (2026, 'IJCAI', 'Reviewer', 3),\n  (2025, 'AAAI', 'Reviewer', 1), (2025, 'Data & Knowledge Engineering', 'Reviewer', 2),\n  (2024, 'IJCAI', 'Reviewer', 1), (2024, 'Data & Knowledge Engineering', 'Reviewer', 2),\n  (2023, 'IEEE ICDH', 'Reviewer', 1);"
     ]
+  },
+  {
+    "name": "0015_iclr_2027_news_pin",
+    "statements": [
+      "ALTER TABLE `news` ADD `pinned` integer DEFAULT false NOT NULL;",
+      "-- Keep the grant announcement in the landing-page \"Latest news\" box.\nUPDATE `news` SET `pinned` = 1 WHERE `title` LIKE 'Received BMFTR Postdoc Grant%' AND NOT EXISTS (SELECT 1 FROM `news` WHERE `pinned` = 1);",
+      "INSERT INTO `news` (`date`, `title`, `body_markdown`, `category`, `url`, `published`, `pinned`, `created_at`, `updated_at`)\nSELECT '2026-12-19', 'Paper accepted at ICLR 2027, San Francisco.', '', 'Publication', 'https://arxiv.org/abs/2609.39484', 1, 0, '2026-12-19T00:00:00.000Z', '2026-12-19T00:00:00.000Z'\nWHERE NOT EXISTS (SELECT 1 FROM `news` WHERE `title` LIKE 'Paper accepted at ICLR 2027%');",
+      "UPDATE `publications` SET `year` = 2027, `venue_tag` = 'ICLR 2027', `venue_short` = 'ICLR 2027',\n  `venue` = 'In International Conference on Learning Representations (ICLR 2027), San Francisco, USA.',\n  `type` = 'Conference', `status` = 'Accepted', `highlight` = 1, `published` = 1, `sort_order` = 1,\n  `paper_url` = 'https://arxiv.org/abs/2609.39484', `pdf_url` = 'https://arxiv.org/pdf/2609.39484'\nWHERE `title` LIKE 'CAMOS:%';"
+    ]
   }
 ];

@@ -35,7 +35,7 @@ export default async function HomePage() {
     const paper = p.paperUrl ?? p.pdfUrl ?? doi;
     return { id: p.id, title: p.title, authorsHtml: renderAuthors(p.authors), year: p.year, venue: p.venue, venueTag: p.venueTag, href: paper ?? `/publications#pub-${p.id}`, external: Boolean(paper) };
   });
-  const latest = news[0];
+  const latest = news.find((n) => n.pinned) ?? news[0];
   const nameLen = profile.fullName.length;
 
   return (

@@ -95,6 +95,7 @@ export const resources: Record<string, ResourceDef> = {
       { name: "bodyMarkdown", label: "Additional text (Markdown, optional)", type: "markdown" },
       { name: "url", label: "Link", type: "url" },
       { name: "published", label: "Visible on site", type: "checkbox", default: true, list: true },
+      { name: "pinned", label: "Pin to the \"Latest news\" box on the landing page", type: "checkbox", help: "Without a pinned item the box shows the newest one." },
     ],
   },
   blog: {
